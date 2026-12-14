@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=Tiro+Bangla:ital@0;1&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-display: "Bricolage Grotesque", "Hind Siliguri", system-ui, sans-serif;
+  --font-body: "Hind Siliguri", system-ui, sans-serif;
+  --font-display-bn: "Noto Serif Bengali", "Tiro Bangla", "Hind Siliguri", serif;
+  --font-serif-bn: "Noto Serif Bengali", "Tiro Bangla", Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #fff6d9;
+  --surface: #fffdf4;
+  --text: #201500;
+  --dim: #7a5c14;
+  --border: #ecd27a;
+  --accent: #ff6a00;
+  --on-accent: #ffffff;
+  --mango: #ffc400;
+  --mango-deep: #ffb300;
+  --leaf: #175c2e;
+  --radius: 18px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--bg); color: var(--text); }
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+.font-display { font-family: var(--font-display); }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 22s linear infinite; }
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 14s linear infinite; }
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+.animate-floaty { animation: floaty 5s ease-in-out infinite; }
+
+@keyframes pulse-ring {
+  0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.55; }
+  50% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.55; }
+}
+.animate-pulse-ring { animation: pulse-ring 5s ease-in-out infinite; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rise-1 { animation-delay: 0.08s; }
+.rise-2 { animation-delay: 0.16s; }
+.rise-3 { animation-delay: 0.24s; }
+
+@keyframes sheet-up {
+  from { transform: translateY(48px); opacity: 0.4; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.sheet-up { animation: sheet-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes pop-in {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop-in 0.3s ease both; }
+
+.text-outline {
+  -webkit-text-stroke: 2px #201500;
+  color: transparent;
+}
+
+/* ---- Bengali typography: premium serif display + roomy Hind Siliguri body ---- */
+.font-bn-serif { font-family: var(--font-serif-bn); }
+
+[lang="bn"] { line-height: 1.8; }
+[lang="bn"] .font-display {
+  font-family: var(--font-display-bn);
+  letter-spacing: 0;
+}
+[lang="bn"] .font-display:not(.keep-latin) { line-height: 1.45; }
+[lang="bn"] p, [lang="bn"] li, [lang="bn"] blockquote { line-height: 1.85; }
+[lang="bn"] input, [lang="bn"] textarea { line-height: 1.7; }
+
+/* ---- Dark theme: toggled in the header, persisted, class lives on <html> ---- */
+.theme-dark {
+  color-scheme: dark;
+  --bg: #160f02;
+  --surface: #2b2008;
+  --text: #fdf3d0;
+  --dim: #d8ba72;
+  --border: #4a3a12;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+}
+.theme-dark .bg-white { background-color: #2b2008; }
+.theme-dark .bg-white\/60 { background-color: rgba(43, 32, 8, 0.65); }
+.theme-dark .bg-white\/70 { background-color: rgba(43, 32, 8, 0.78); }
+.theme-dark .bg-white\/95 { background-color: rgba(43, 32, 8, 0.95); }
+.theme-dark .bg-\[\#fff6d9\] { background-color: #3a2c0c; }
+.theme-dark .hover\:bg-\[\#fff6d9\]:hover { background-color: #3a2c0c; }
+.theme-dark .bg-\[\#ffc400\] { background-color: #40300a; }
+.theme-dark .bg-\[\#ffc400\]\/95 { background-color: rgba(64, 48, 10, 0.95); }
+.theme-dark .bg-\[\#ffdf4d\] { background-color: #6e5008; }
+.theme-dark .bg-\[\#ffb300\] { background-color: #59400a; }
+.theme-dark .bg-\[\#201500\] { background-color: #2e2105; outline: 1px solid rgba(255, 196, 0, 0.25); outline-offset: -1px; }
+.theme-dark .text-\[\#201500\] { color: #fdf3d0; }
+.theme-dark .text-\[\#4a3503\] { color: #ecd29a; }
+.theme-dark .text-\[\#7a5c14\] { color: #d8ba72; }
+.theme-dark .text-outline { -webkit-text-stroke-color: #fdf3d0; }
+.theme-dark .border-\[\#201500\] { border-color: rgba(255, 196, 0, 0.6); }
+.theme-dark .border-\[\#201500\]\/10 { border-color: rgba(253, 243, 208, 0.12); }
+.theme-dark .border-\[\#201500\]\/15 { border-color: rgba(253, 243, 208, 0.16); }
+.theme-dark .ring-\[\#201500\] { --tw-ring-color: rgba(255, 196, 0, 0.55); }
+.theme-dark .ring-\[\#201500\]\/5 { --tw-ring-color: rgba(253, 243, 208, 0.07); }
+.theme-dark .ring-\[\#201500\]\/10 { --tw-ring-color: rgba(253, 243, 208, 0.12); }
+.theme-dark .bg-\[\#e7f6ec\] { background-color: #14351f; }
+.theme-dark .text-\[\#175c2e\] { color: #8fe3a8; }

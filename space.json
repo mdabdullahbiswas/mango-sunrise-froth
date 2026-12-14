@@ -1,0 +1,8 @@
+{
+  "description": "Premium mango beverage website with menu, cart and ordering.",
+  "entry": "client/dist/index.html",
+  "name": "Mango Sunrise Froth",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "mango-sunrise-froth"
+}
