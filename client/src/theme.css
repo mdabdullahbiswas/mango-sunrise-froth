@@ -177,3 +177,10 @@ html { scrollbar-width: thin; scrollbar-color: #ffb300 transparent; }
   100% { transform: scale(1); }
 }
 .cart-bump { animation: cart-bump 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Bengali: Hind Siliguri everywhere incl. numbers */
+[lang="bn"], [lang="bn"] body, [lang="bn"] button, [lang="bn"] input, [lang="bn"] select, [lang="bn"] textarea {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+[lang="bn"] .font-display:not(.keep-latin) { font-family: "Hind Siliguri", sans-serif; font-weight: 700; }

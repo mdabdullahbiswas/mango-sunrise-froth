@@ -24,25 +24,53 @@ const FIELDS = actionFields<typeof Actions>();
 
 /* Real brand logo files in their original colours — never redrawn/recoloured. */
 const BRAND_LOGOS = {
-  bkash: "https://mfsguide.com/assets/images/logo-bkash.svg",
-  nagad: "https://logotyp.us/file/nagad.svg",
+  bkash: "https://mfsguide.com/assets/images/logo-bkash.png",
+  nagad: "https://mfsguide.com/assets/images/logo-nagad.png",
+  rocket: "https://mfsguide.com/assets/images/logo-rocket.png",
+  banglaQr: "https://mfsguide.com/assets/images/logo-bangla-qr.png",
   visa: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Visa_Inc._logo_%282021%E2%80%93present%29.svg/120px-Visa_Inc._logo_%282021%E2%80%93present%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
   mastercard: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Mastercard_2019_logo.svg/120px-Mastercard_2019_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
   whatsapp: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/120px-WhatsApp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20220228223904",
 } as const;
 
 function PaymentLogos({ compact = false }: { compact?: boolean }) {
-  const chip = `inline-flex items-center justify-center rounded-md bg-white ${compact ? "h-7 px-2" : "h-9 px-2.5"}`;
-  const img = compact ? "h-4 w-auto max-w-[52px] object-contain" : "h-5 w-auto max-w-[64px] object-contain";
+  const chip = `inline-flex items-center justify-center rounded-lg bg-white shadow-sm ring-1 ring-black/5 ${compact ? "h-10 px-2.5" : "h-12 px-3"}`;
+  const img = compact ? "h-7 w-auto max-w-[76px] object-contain" : "h-8 w-auto max-w-[92px] object-contain";
   return (
     <>
       <span className={chip}><img src={BRAND_LOGOS.bkash} alt="bKash" loading="lazy" className={img} /></span>
       <span className={chip}><img src={BRAND_LOGOS.nagad} alt="Nagad" loading="lazy" className={img} /></span>
+      <span className={chip}><img src={BRAND_LOGOS.rocket} alt="Rocket" loading="lazy" className={img} /></span>
+      <span className={chip}><img src={BRAND_LOGOS.banglaQr} alt="Bangla QR" loading="lazy" className={compact ? "h-8 w-auto object-contain" : "h-10 w-auto object-contain"} /></span>
       <span className={chip}><img src={BRAND_LOGOS.visa} alt="Visa" loading="lazy" className={img} /></span>
-      <span className={chip}><img src={BRAND_LOGOS.mastercard} alt="Mastercard" loading="lazy" className={compact ? "h-5 w-auto object-contain" : "h-6 w-auto object-contain"} /></span>
+      <span className={chip}><img src={BRAND_LOGOS.mastercard} alt="Mastercard" loading="lazy" className={compact ? "h-7 w-auto object-contain" : "h-8 w-auto object-contain"} /></span>
     </>
   );
 }
+
+/* Realistic filled icons (gradient + shadow, original colours) for location/time/delivery/mail/phone */
+function RealIcon({ kind, className = "size-5" }: { kind: "pin"|"clock"|"timer"|"truck"|"mail"|"phone"; className?: string }) {
+  const id = kind;
+  return (
+    <svg viewBox="0 0 48 48" className={`${className} shrink-0 drop-shadow-[0_2px_3px_rgba(0,0,0,0.35)]`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`ri-${id}`} x1="0" y1="0" x2="0" y2="1">
+          {kind==="pin" && <><stop offset="0" stopColor="#ff7a59"/><stop offset="1" stopColor="#d90429"/></>}
+          {(kind==="clock"||kind==="timer") && <><stop offset="0" stopColor="#7dd3fc"/><stop offset="1" stopColor="#0369a1"/></>}
+          {kind==="truck" && <><stop offset="0" stopColor="#4ade80"/><stop offset="1" stopColor="#15803d"/></>}
+          {kind==="mail" && <><stop offset="0" stopColor="#fde68a"/><stop offset="1" stopColor="#f59e0b"/></>}
+          {kind==="phone" && <><stop offset="0" stopColor="#4ade80"/><stop offset="1" stopColor="#16a34a"/></>}
+        </linearGradient>
+      </defs>
+      {kind==="pin" && <><ellipse cx="24" cy="43" rx="9" ry="3" fill="#000" opacity=".25"/><path d="M24 44C24 44 8 29 8 18a16 16 0 1 1 32 0C40 29 24 44 24 44Z" fill={`url(#ri-${id})`}/><circle cx="24" cy="18" r="7.5" fill="#fff"/><circle cx="24" cy="18" r="4" fill="#d90429"/></>}
+      {(kind==="clock"||kind==="timer") && <><circle cx="24" cy="26" r="17" fill="#fff" stroke={`url(#ri-${id})`} strokeWidth="6"/><path d="M24 26V16M24 26l7 5" stroke="#0c4a6e" strokeWidth="4" strokeLinecap="round" fill="none"/><circle cx="24" cy="26" r="3" fill="#0369a1"/>{kind==="timer" && <path d="M18 4h12M24 4v6" stroke="#0369a1" strokeWidth="4" strokeLinecap="round"/>}</>}
+      {kind==="truck" && <><rect x="3" y="13" width="24" height="19" rx="3" fill={`url(#ri-${id})`}/><path d="M27 20h9l7 7v5H27z" fill="#166534"/><rect x="30" y="22" width="6" height="5" rx="1" fill="#bae6fd"/><circle cx="13" cy="35" r="5" fill="#1f2937"/><circle cx="13" cy="35" r="2" fill="#e5e7eb"/><circle cx="35" cy="35" r="5" fill="#1f2937"/><circle cx="35" cy="35" r="2" fill="#e5e7eb"/><path d="M6 19h14M6 24h10" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".8"/></>}
+      {kind==="mail" && <><rect x="4" y="11" width="40" height="27" rx="5" fill={`url(#ri-${id})`}/><path d="M6 14l18 14L42 14" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/><path d="M6 36l13-11M42 36L29 25" stroke="#b45309" strokeWidth="3" strokeLinecap="round" opacity=".55"/></>}
+      {kind==="phone" && <><circle cx="24" cy="24" r="21" fill={`url(#ri-${id})`}/><path d="M16 13c1-1 3-1 4 0l3 4c1 1 1 3 0 4l-2 2a22 22 0 0 0 7 7l2-2c1-1 3-1 4 0l4 3c1 1 1 3 0 4l-2 2c-1 1-3 2-5 1C22 35 13 26 10 17c-1-2 0-4 1-5z" fill="#fff" transform="translate(2 1) scale(.92)"/></>}
+    </svg>
+  );
+}
+
 type ShopData = ApiResponse<typeof api, "listShopData">;
 type OrderItem = ShopData["orders"][number]["items"][number];
 
@@ -205,7 +233,10 @@ type Theme = "light" | "dark";
 interface CartItem extends OrderItem { key: string; }
 const FREE_DELIVERY_OVER = 800;
 const DELIVERY_FEE = 40;
-const money = (n: number) => `৳${Math.round(n).toLocaleString("en-IN")}`;
+const BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+const bnNum = (v: string | number) => String(v).replace(/[0-9]/g, (d) => BN_DIGITS[Number(d)]!);
+const isBn = () => typeof localStorage !== "undefined" && localStorage.getItem("msf-lang") === "bn";
+const money = (n: number) => { const v = Math.round(n).toLocaleString("en-IN"); return `৳${isBn() ? bnNum(v) : v}`; };
 
 /** Scroll-reveal wrapper: fades + rises content in the first time it enters the viewport. */
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
@@ -483,7 +514,7 @@ export function App() {
             <p className="rise rise-3 mt-4 max-w-md text-base font-medium text-[#4a3503] md:text-lg">{t.heroSub}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button type="button" onClick={() => document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })} className="rounded-full bg-[#201500] px-7 py-3.5 font-display text-base font-bold text-[#ffc400] shadow-[0_10px_24px_rgba(32,21,0,0.3)] transition-transform active:scale-95">{t.orderNow}</button>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/60 px-4 py-2 text-sm font-bold"><Timer className="size-4 text-[#ff6a00]" /> {t.min15}</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/60 px-4 py-2 text-sm font-bold"><RealIcon kind="timer" className="size-5" /> {t.min15}</span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/60 px-4 py-2 text-sm font-bold"><Star className="size-4 fill-[#ff6a00] text-[#ff6a00]" /> 4.9</span>
             </div>
           </div>
@@ -582,7 +613,7 @@ export function App() {
             {[
               { n: "01", icon: <CupSoda className="size-6 text-[#ff6a00]" />, title: t.step1T, desc: t.step1D },
               { n: "02", icon: <Leaf className="size-6 fill-[#bbf7d0] text-[#16a34a]" />, title: t.step2T, desc: t.step2D },
-              { n: "03", icon: <Timer className="size-6 text-[#0284c7]" />, title: t.step3T, desc: t.step3D },
+              { n: "03", icon: <RealIcon kind="truck" className="size-7" />, title: t.step3T, desc: t.step3D },
             ].map((s, i) => (
               <Reveal key={s.n} delay={i * 110}>
                 <div className="h-full rounded-[1.6rem] bg-[#201500] p-6 text-[#fff6d9] shadow-[0_18px_36px_rgba(32,21,0,0.22)]">
@@ -631,15 +662,15 @@ export function App() {
               <div className="rounded-[1.6rem] bg-[#201500] p-6 text-[#fff6d9] shadow-[0_18px_36px_rgba(32,21,0,0.22)]">
                 <h3 className="font-display text-xl font-bold text-[#ffc400]">{t.deliveryTitle}</h3>
                 <ul className="mt-4 space-y-3 font-medium">
-                  <li className="flex items-center gap-3"><MapPin className="size-5 shrink-0 fill-[#ff6a00] text-[#ff8a5c]" /> {t.deliveryArea}</li>
-                  <li className="flex items-center gap-3"><Timer className="size-5 shrink-0 text-[#ffd166]" /> {t.deliveryTime}</li>
-                  <li className="flex items-center gap-3"><Truck className="size-5 shrink-0 text-[#7be495]" /> {t.deliveryFeeText} · {t.freeOver}</li>
-                  <li className="flex items-center gap-3"><Clock className="size-5 shrink-0 text-[#6ecbff]" /> {t.openDaily}</li>
+                  <li className="flex items-center gap-3"><RealIcon kind="pin" className="size-6" /> {t.deliveryArea}</li>
+                  <li className="flex items-center gap-3"><RealIcon kind="timer" className="size-6" /> {t.deliveryTime}</li>
+                  <li className="flex items-center gap-3"><RealIcon kind="truck" className="size-7" /> {t.deliveryFeeText} · {t.freeOver}</li>
+                  <li className="flex items-center gap-3"><RealIcon kind="clock" className="size-6" /> {t.openDaily}</li>
                 </ul>
                 <div className="mt-5 flex flex-wrap gap-2 border-t border-dashed border-[#fff6d9]/20 pt-4">
-                  <a href="tel:+8801700000001" className="inline-flex items-center gap-2 rounded-full bg-[#ffc400] px-4 py-2.5 text-sm font-bold text-[#201500]"><Phone className="size-4 fill-[#16a34a] text-[#16a34a]" /> {t.callUs}: +880 1700-000001</a>
+                  <a href="tel:+8801700000001" className="inline-flex items-center gap-2 rounded-full bg-[#ffc400] px-4 py-2.5 text-sm font-bold text-[#201500]"><RealIcon kind="phone" className="size-5" /> {t.callUs}: +880 1700-000001</a>
                   <a href="https://wa.me/8801700000001" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-2.5 text-sm font-bold text-white"><img src={BRAND_LOGOS.whatsapp} alt="" aria-hidden="true" className="size-5 object-contain" /> {t.whatsapp}</a>
-                  <a href="mailto:hello@mangosunrisefroth.com" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold text-[#fff6d9] ring-1 ring-[#fff6d9]/30"><Mail className="size-4 text-[#6ecbff]" /> {t.emailLabel}</a>
+                  <a href="mailto:hello@mangosunrisefroth.com" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold text-[#fff6d9] ring-1 ring-[#fff6d9]/30"><RealIcon kind="mail" className="size-5" /> {t.emailLabel}</a>
                 </div>
               </div>
             </Reveal>
@@ -681,10 +712,10 @@ export function App() {
                 <div className="h-full rounded-[1.6rem] bg-[#ffc400] p-6 ring-2 ring-[#201500]">
                 <span className="grid size-12 place-items-center rounded-2xl bg-[#201500]"><Store className="size-6 text-[#ff8a5c]" /></span>
                 <h3 className="font-display mt-4 text-xl font-extrabold">{lang === "bn" ? loc.nameBn : loc.nameEn}</h3>
-                <p className="mt-2 flex items-start gap-2 font-medium"><MapPin className="mt-0.5 size-4 shrink-0 fill-[#e11d48] text-[#e11d48]" /> {lang === "bn" ? loc.addrBn : loc.addrEn}</p>
-                <p className="mt-1.5 flex items-center gap-2 font-medium"><Clock className="size-4 shrink-0 text-[#0284c7]" /> {t.openDaily}</p>
+                <p className="mt-2 flex items-start gap-2 font-medium"><RealIcon kind="pin" className="mt-0.5 size-5" /> {lang === "bn" ? loc.addrBn : loc.addrEn}</p>
+                <p className="mt-1.5 flex items-center gap-2 font-medium"><RealIcon kind="clock" className="size-5" /> {t.openDaily}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <a href={`tel:${loc.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 rounded-full bg-[#201500] px-4 py-2.5 text-sm font-bold text-[#ffc400]"><Phone className="size-4 fill-[#22c55e] text-[#22c55e]" /> {t.callUs}: {loc.phone}</a>
+                  <a href={`tel:${loc.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 rounded-full bg-[#201500] px-4 py-2.5 text-sm font-bold text-[#ffc400]"><RealIcon kind="phone" className="size-5" /> {t.callUs}: {loc.phone}</a>
                   <button type="button" aria-label={`${t.copyAddress}: ${lang === "bn" ? loc.nameBn : loc.nameEn}`} onClick={() => { void navigator.clipboard?.writeText(lang === "bn" ? loc.addrBn : loc.addrEn).catch(() => {}); showToast(t.copied); }} className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-4 py-2.5 text-sm font-bold text-[#201500] transition-transform active:scale-95"><Copy className="size-4 text-[#0284c7]" /> {t.copyAddress}</button>
                 </div>
                 </div>
@@ -791,10 +822,10 @@ export function App() {
           </nav>
           <div className="text-[13px] font-medium leading-snug text-[#fff6d9]/80">
             <p className="font-display text-sm font-bold text-[#ffc400]">{t.contact}</p>
-            <p className="mt-1.5 flex items-start gap-1.5"><MapPin className="mt-0.5 size-3.5 shrink-0 fill-[#ff6a00] text-[#ff8a5c]" /> {lang === "bn" ? LOCATIONS[0]!.addrBn : LOCATIONS[0]!.addrEn}</p>
-            <p className="mt-1 flex items-center gap-1.5"><Phone className="size-3.5 shrink-0 fill-[#22c55e] text-[#22c55e]" /> <a href="tel:+8801700000001" className="hover:underline">+880 1700-000001</a></p>
-            <p className="mt-1 flex items-center gap-1.5"><Mail className="size-3.5 shrink-0 text-[#6ecbff]" /> <a href="mailto:hello@mangosunrisefroth.com" className="hover:underline">hello@mangosunrisefroth.com</a></p>
-            <p className="mt-1 flex items-center gap-1.5"><Clock className="size-3.5 shrink-0 text-[#ffd166]" /> {t.openDaily}</p>
+            <p className="mt-1.5 flex items-start gap-1.5"><RealIcon kind="pin" className="mt-0.5 size-5" /> {lang === "bn" ? LOCATIONS[0]!.addrBn : LOCATIONS[0]!.addrEn}</p>
+            <p className="mt-1 flex items-center gap-1.5"><RealIcon kind="phone" className="size-5" /> <a href="tel:+8801700000001" className="hover:underline">+880 1700-000001</a></p>
+            <p className="mt-1 flex items-center gap-1.5"><RealIcon kind="mail" className="size-5" /> <a href="mailto:hello@mangosunrisefroth.com" className="hover:underline">hello@mangosunrisefroth.com</a></p>
+            <p className="mt-1 flex items-center gap-1.5"><RealIcon kind="clock" className="size-5" /> {t.openDaily}</p>
           </div>
         </div>
         <div className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-[#fff6d9]/15 px-4 pt-3.5 text-[11px] font-semibold text-[#fff6d9]/60">
@@ -937,6 +968,8 @@ function ProductSheet({ product, lang, t, reviews, isFav, onToggleFav, onClose, 
   const [rating, setRating] = useState(5);
   const [text, setText] = useState("");
   const [formError, setFormError] = useState("");
+  const gallery = [product.img, heroImg, sunriseImg, classicImg, royalImg].filter((v, i, a) => a.indexOf(v) === i);
+  const [imgIdx, setImgIdx] = useState(0);
   const queryClient = useQueryClient();
   const reviewMutation = useMutation({
     mutationFn: () => api.addReview({ productId: product.id, author: author.trim(), rating, text: text.trim() }),
@@ -951,7 +984,14 @@ function ProductSheet({ product, lang, t, reviews, isFav, onToggleFav, onClose, 
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#201500]/60 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-label={name}>
       <div className="sheet-up max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] bg-[var(--bg)] pb-safe sm:rounded-[2rem]">
         <div className="relative">
-          <img src={product.img} alt={product.nameEn} className="h-60 w-full object-cover sm:h-72" />
+          <img src={gallery[imgIdx]} alt={product.nameEn} className="h-72 w-full object-cover sm:h-96" />
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2 rounded-full bg-black/35 p-1.5 backdrop-blur">
+            {gallery.map((g, i) => (
+              <button key={g} type="button" aria-label={`Photo ${i + 1}`} onClick={() => setImgIdx(i)} className={`overflow-hidden rounded-full ring-2 transition-all ${i === imgIdx ? "ring-[#ffc400] scale-110" : "ring-white/60 opacity-80"}`}>
+                <img src={g} alt="" className="size-11 object-cover" />
+              </button>
+            ))}
+          </div>
           <button type="button" aria-label="Close" onClick={onClose} className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-white shadow-md"><X className="size-5" /></button>
           <button type="button" aria-label={t.favorites} aria-pressed={isFav} onClick={onToggleFav} className={`absolute right-[4.5rem] top-4 grid size-11 place-items-center rounded-full shadow-md ${isFav ? "bg-[#e11d48] text-white" : "bg-white"}`}><Heart className={`size-5 ${isFav ? "fill-current" : "fill-[#e11d48] text-[#e11d48]"}`} /></button>
         </div>
@@ -1080,7 +1120,7 @@ function CartDrawer({ cart, t, lang, subtotal, deliveryFee, grandTotal, promo, d
             </ul>
             {deliveryFee > 0 && (
               <div className="mt-4 rounded-2xl bg-[#fff6d9] p-3.5">
-                <p className="flex items-center gap-2 text-sm font-bold"><Truck className="size-4 shrink-0 text-[#ff6a00]" /> {t.addForFree} {money(FREE_DELIVERY_OVER - subtotal)} {t.freeHint}</p>
+                <p className="flex items-center gap-2 text-sm font-bold"><RealIcon kind="truck" className="size-6" /> {t.addForFree} {money(FREE_DELIVERY_OVER - subtotal)} {t.freeHint}</p>
                 <div className="mt-2 h-2 overflow-hidden rounded-full bg-black/10">
                   <div className="h-full rounded-full bg-[#ff6a00] transition-all duration-500" style={{ width: `${Math.min(100, Math.round((subtotal / FREE_DELIVERY_OVER) * 100))}%` }} />
                 </div>
@@ -1122,7 +1162,7 @@ function CheckoutSheet({ t, grandTotal, cart, deliveryFee, discount, onClose, on
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
-  const [payment, setPayment] = useState<"Cash on Delivery" | "bKash" | "Nagad" | "Card">("Cash on Delivery");
+  const [payment, setPayment] = useState<"Cash on Delivery" | "bKash" | "Nagad" | "Rocket" | "Bangla QR" | "Card">("Cash on Delivery");
   const [note, setNote] = useState("");
   const [slot, setSlot] = useState("asap");
   const [error, setError] = useState("");
@@ -1141,6 +1181,8 @@ function CheckoutSheet({ t, grandTotal, cart, deliveryFee, discount, onClose, on
     { id: "Cash on Delivery", label: t.cash },
     { id: "bKash", label: t.bkash, logo: BRAND_LOGOS.bkash },
     { id: "Nagad", label: t.nagad, logo: BRAND_LOGOS.nagad },
+    { id: "Rocket", label: "Rocket", logo: BRAND_LOGOS.rocket },
+    { id: "Bangla QR", label: "Bangla QR", logo: BRAND_LOGOS.banglaQr },
     { id: "Card", label: t.card, logo: BRAND_LOGOS.visa },
   ];
   const slotOptions = [
@@ -1165,7 +1207,7 @@ function CheckoutSheet({ t, grandTotal, cart, deliveryFee, discount, onClose, on
             <div className="grid grid-cols-2 gap-2">
               {payOptions.map((o) => (
                 <button key={o.id} type="button" aria-pressed={payment === o.id} onClick={() => setPayment(o.id)} className={`relative flex min-h-[3.25rem] flex-col items-center justify-center gap-1 rounded-2xl bg-white px-3 py-2 font-display text-sm font-extrabold tracking-wide text-[#201500] ring-2 ring-[#201500]/10 transition-all active:scale-[0.98] ${payment === o.id ? "ring-4 ring-[#201500]" : "opacity-80 hover:opacity-100"}`}>
-                  {o.logo ? <img src={o.logo} alt={o.label} loading="lazy" className="h-6 w-auto max-w-[84px] object-contain" /> : <span className="rounded-md bg-[#16a34a] px-2 py-0.5 text-white">৳</span>}
+                  {o.logo ? <img src={o.logo} alt={o.label} loading="lazy" className="h-9 w-auto max-w-[110px] object-contain" /> : <span className="rounded-md bg-[#16a34a] px-2 py-0.5 text-white">৳</span>}
                   <span>{o.label}{o.id === "Card" ? <img src={BRAND_LOGOS.mastercard} alt="Mastercard" loading="lazy" className="ml-1.5 inline h-4 w-auto object-contain align-middle" /> : null}</span>
                   {payment === o.id && <span className="absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-[#201500] text-[#ffc400]"><Check className="size-4" /></span>}
                 </button>
@@ -1173,7 +1215,7 @@ function CheckoutSheet({ t, grandTotal, cart, deliveryFee, discount, onClose, on
             </div>
           </fieldset>
           <div>
-            <label htmlFor="co-slot" className="mb-1 flex items-center gap-1.5 text-sm font-bold"><Clock className="size-4 text-[#0284c7]" /> {t.slot}</label>
+            <label htmlFor="co-slot" className="mb-1 flex items-center gap-1.5 text-sm font-bold"><RealIcon kind="clock" className="size-5" /> {t.slot}</label>
             <select id="co-slot" aria-label={t.slot} value={slot} onChange={(e) => setSlot(e.target.value)} className={inputCls}>
               {slotOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
             </select>
