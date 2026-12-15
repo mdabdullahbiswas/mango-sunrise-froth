@@ -483,21 +483,24 @@ export function App() {
             <button type="button" onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })} className="transition-opacity hover:opacity-60">{t.about}</button>
             <button type="button" onClick={() => document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" })} className="transition-opacity hover:opacity-60">{t.faq}</button>
           </nav>
-          <div className="ml-auto flex items-center gap-2">
-            <button type="button" aria-label={theme === "dark" ? t.lightMode : t.darkMode} onClick={() => setTheme((v) => v === "dark" ? "light" : "dark")} className="grid size-11 place-items-center rounded-full border-2 border-[#201500] bg-white/70 transition-transform active:scale-90">
-              {theme === "dark" ? <Sun className="size-5 fill-[#fbbf24] text-[#f59e0b]" /> : <Moon className="size-5 fill-[#c7d2fe] text-[#4f46e5]" />}
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+            <button type="button" aria-label={theme === "dark" ? t.lightMode : t.darkMode} aria-pressed={theme === "dark"} onClick={() => setTheme((v) => v === "dark" ? "light" : "dark")} className="hdr-btn">
+              <span key={theme} className="hdr-icon pop grid place-items-center">
+                {theme === "dark" ? <Sun className="size-5 fill-[#fbbf24] text-[#d97706]" strokeWidth={2.2} /> : <Moon className="size-5 fill-[#818cf8] text-[#4338ca]" strokeWidth={2.2} />}
+              </span>
             </button>
-            <div className="flex overflow-hidden rounded-full border-2 border-[#201500] bg-white/70" role="group" aria-label="Language / ভাষা">
-              <button type="button" aria-label="English" onClick={() => switchLang("en")} className={`px-3 py-1.5 text-sm font-bold ${lang === "en" ? "bg-[#201500] text-[#ffc400]" : ""}`}>EN</button>
-              <button type="button" aria-label="বাংলা" onClick={() => switchLang("bn")} className={`px-3 py-1.5 text-sm font-bold ${lang === "bn" ? "bg-[#201500] text-[#ffc400]" : ""}`}>বাং</button>
+            <div className="hdr-lang" role="group" aria-label="Language / ভাষা">
+              <span aria-hidden="true" className="hdr-lang-ind" style={{ transform: lang === "bn" ? "translateX(100%)" : "translateX(0)" }} />
+              <button type="button" aria-label="English" aria-pressed={lang === "en"} onClick={() => switchLang("en")} className={`hdr-lang-btn ${lang === "en" ? "is-active" : ""}`}>EN</button>
+              <button type="button" aria-label="বাংলা" aria-pressed={lang === "bn"} onClick={() => switchLang("bn")} className={`hdr-lang-btn ${lang === "bn" ? "is-active" : ""}`}>বাং</button>
             </div>
-            <button type="button" aria-label={t.favorites} onClick={() => { setFavOnly((v) => !v); document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" }); }} className={`relative grid size-11 place-items-center rounded-full border-2 border-[#201500] ${favOnly ? "bg-[#ff6a00] text-white" : "bg-white/70"}`}>
-              <Heart className={`size-5 ${favOnly ? "fill-current" : "fill-[#e11d48] text-[#e11d48]"}`} />
-              {favorites.length > 0 && <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-[#201500] text-[11px] font-bold text-[#ffc400]">{favorites.length}</span>}
+            <button type="button" aria-label={t.favorites} aria-pressed={favOnly} onClick={() => { setFavOnly((v) => !v); document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" }); }} className={`hdr-btn ${favOnly ? "hdr-btn-fav" : ""}`}>
+              <Heart className={`hdr-icon size-5 ${favOnly ? "fill-white text-white" : "fill-[#e11d48] text-[#be123c]"}`} strokeWidth={2.2} />
+              {favorites.length > 0 && <span className="hdr-badge hdr-badge-dark">{favorites.length}</span>}
             </button>
-            <button ref={cartBtnRef} type="button" aria-label={t.cart} onClick={() => setCartOpen(true)} className={`relative grid size-11 place-items-center rounded-full bg-[#201500] text-[#ffc400] ${cartPulse ? "cart-bump" : ""}`}>
-              <ShoppingBag className="size-5" />
-              {cartCount > 0 && <span key={cartCount} className="pop absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-[#ff6a00] text-[11px] font-bold text-white">{cartCount}</span>}
+            <button ref={cartBtnRef} type="button" aria-label={t.cart} onClick={() => setCartOpen(true)} className={`hdr-btn hdr-btn-cart ${cartPulse ? "cart-bump" : ""}`}>
+              <ShoppingBag className="hdr-icon size-5" strokeWidth={2.2} />
+              {cartCount > 0 && <span key={cartCount} className="hdr-badge pop">{cartCount}</span>}
             </button>
           </div>
         </div>
@@ -512,10 +515,10 @@ export function App() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 pb-10 pt-6 md:grid-cols-2 md:pt-10">
           <div>
             <p className="rise inline-flex items-center gap-1.5 rounded-full bg-[#201500] px-3 py-1 text-xs font-bold tracking-wide text-[#ffc400]"><Leaf className="size-3.5 fill-[#22c55e] text-[#22c55e]" /> {t.fresh100} · {t.noSyrup}</p>
-            <h1 className="font-display keep-latin mt-4 font-extrabold leading-[0.88] tracking-tight">
-              <span className="rise rise-1 block text-[19vw] md:text-[7.5rem]">MANGO</span>
-              <span className="rise rise-2 text-outline block text-[13vw] md:text-[5rem]">JUICE</span>
-              <span className="rise rise-2 block text-[13vw] md:text-[5rem]">BAR<span className="text-[#ff6a00]">.</span></span>
+            <h1 className="font-display keep-latin mt-4 overflow-visible font-extrabold tracking-tight">
+              <span className="rise rise-1 block text-[17.5vw] leading-[0.95] md:text-[7rem]">MANGO</span>
+              <span className="rise rise-2 text-outline hero-juice block text-[12vw] leading-[1.08] tracking-[0.01em] md:text-[4.75rem]">JUICE</span>
+              <span className="rise rise-2 block text-[12vw] leading-[1.02] md:text-[4.75rem]">BAR<span className="text-[#ff6a00]">.</span></span>
             </h1>
             <p className="rise rise-3 mt-4 max-w-md text-base font-medium text-[#4a3503] md:text-lg">{t.heroSub}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -988,18 +991,21 @@ function ProductSheet({ product, lang, t, reviews, isFav, onToggleFav, onClose, 
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#201500]/60 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-label={name}>
-      <div className="sheet-up max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] bg-[var(--bg)] pb-safe sm:rounded-[2rem]">
-        <div className="relative">
-          <img src={gallery[imgIdx]} alt={product.nameEn} className="h-72 w-full object-cover sm:h-96" />
-          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2 rounded-full bg-black/35 p-1.5 backdrop-blur">
-            {gallery.map((g, i) => (
-              <button key={g} type="button" aria-label={`${t.photo} ${lang === "bn" ? bnNum(i + 1) : i + 1}`} onClick={() => setImgIdx(i)} className={`overflow-hidden rounded-full ring-2 transition-all ${i === imgIdx ? "ring-[#ffc400] scale-110" : "ring-white/60 opacity-80"}`}>
-                <img src={g} alt="" className="size-11 object-cover" />
-              </button>
-            ))}
-          </div>
-          <button type="button" aria-label={t.close} onClick={onClose} className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-white shadow-md"><X className="size-5" /></button>
-          <button type="button" aria-label={t.favorites} aria-pressed={isFav} onClick={onToggleFav} className={`absolute right-[4.5rem] top-4 grid size-11 place-items-center rounded-full shadow-md ${isFav ? "bg-[#e11d48] text-white" : "bg-white"}`}><Heart className={`size-5 ${isFav ? "fill-current" : "fill-[#e11d48] text-[#e11d48]"}`} /></button>
+      <div className="sheet-up max-h-[92dvh] w-full max-w-[min(32rem,100vw)] overflow-x-hidden overflow-y-auto rounded-t-[2rem] bg-[var(--bg)] pb-safe sm:rounded-[2rem]">
+        <div className="relative overflow-hidden bg-[#f59e0b]">
+          {/* Blurred fill behind the full photo so nothing is cropped */}
+          <img src={gallery[imgIdx]} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl brightness-110 saturate-150" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-black/10" aria-hidden="true" />
+          <img src={gallery[imgIdx]} alt={product.nameEn} className="relative mx-auto block h-[min(68dvh,30rem)] w-full object-contain object-center p-2 sm:h-[32rem] sm:p-3" />
+          <button type="button" aria-label={t.close} onClick={onClose} className="absolute right-4 top-4 z-10 grid size-11 place-items-center rounded-full bg-white shadow-md"><X className="size-5" /></button>
+          <button type="button" aria-label={t.favorites} aria-pressed={isFav} onClick={onToggleFav} className={`absolute right-[4.5rem] top-4 z-10 grid size-11 place-items-center rounded-full shadow-md ${isFav ? "bg-[#e11d48] text-white" : "bg-white"}`}><Heart className={`size-5 ${isFav ? "fill-current" : "fill-[#e11d48] text-[#e11d48]"}`} /></button>
+        </div>
+        <div className="flex justify-center gap-2 px-5 pt-3">
+          {gallery.map((g, i) => (
+            <button key={g} type="button" aria-label={`${t.photo} ${lang === "bn" ? bnNum(i + 1) : i + 1}`} aria-pressed={i === imgIdx} onClick={() => setImgIdx(i)} className={`overflow-hidden rounded-full bg-[#f59e0b] ring-2 transition-all ${i === imgIdx ? "ring-[#ffc400] scale-110 shadow-md" : "ring-[#201500]/15 opacity-75 hover:opacity-100"}`}>
+              <img src={g} alt="" className="size-11 object-contain" />
+            </button>
+          ))}
         </div>
         <div className="px-5 pb-6 pt-4">
           <div className="flex items-start justify-between gap-3">
