@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-BadgePercent, Check, ChevronDown, Clock, Coins, CupSoda, Droplets, Globe, Heart, Leaf, Mail, MapPin, Minus, Moon, Phone,
-ArrowUp, Copy, MessageCircle, Milk, Plus, RotateCcw, Search, ShoppingBag, Snowflake, Sparkles, Star, Store, Sun, Tag, Timer, Trash2, Truck, X,
+BadgePercent, Check, ChevronDown, Clock, Coins, CupSoda, Droplets, Heart, Leaf, Mail, MapPin, Minus, Moon, Phone,
+ArrowUp, Copy, Milk, Plus, RotateCcw, Search, ShoppingBag, Snowflake, Sparkles, Star, Store, Sun, Tag, Timer, Trash2, Truck, X,
 } from "lucide-react";
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
@@ -21,6 +21,28 @@ import sparkImg from "./assets/spark.jpg";
 import goldImg from "./assets/gold.jpg";
 
 const FIELDS = actionFields<typeof Actions>();
+
+/* Real brand logo files in their original colours — never redrawn/recoloured. */
+const BRAND_LOGOS = {
+  bkash: "https://mfsguide.com/assets/images/logo-bkash.svg",
+  nagad: "https://logotyp.us/file/nagad.svg",
+  visa: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Visa_Inc._logo_%282021%E2%80%93present%29.svg/120px-Visa_Inc._logo_%282021%E2%80%93present%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+  mastercard: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Mastercard_2019_logo.svg/120px-Mastercard_2019_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
+  whatsapp: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/120px-WhatsApp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20220228223904",
+} as const;
+
+function PaymentLogos({ compact = false }: { compact?: boolean }) {
+  const chip = `inline-flex items-center justify-center rounded-md bg-white ${compact ? "h-7 px-2" : "h-9 px-2.5"}`;
+  const img = compact ? "h-4 w-auto max-w-[52px] object-contain" : "h-5 w-auto max-w-[64px] object-contain";
+  return (
+    <>
+      <span className={chip}><img src={BRAND_LOGOS.bkash} alt="bKash" loading="lazy" className={img} /></span>
+      <span className={chip}><img src={BRAND_LOGOS.nagad} alt="Nagad" loading="lazy" className={img} /></span>
+      <span className={chip}><img src={BRAND_LOGOS.visa} alt="Visa" loading="lazy" className={img} /></span>
+      <span className={chip}><img src={BRAND_LOGOS.mastercard} alt="Mastercard" loading="lazy" className={compact ? "h-5 w-auto object-contain" : "h-6 w-auto object-contain"} /></span>
+    </>
+  );
+}
 type ShopData = ApiResponse<typeof api, "listShopData">;
 type OrderItem = ShopData["orders"][number]["items"][number];
 
@@ -263,6 +285,40 @@ export function App() {
   const [trackQuery, setTrackQuery] = useState("");
   const [trackMsg, setTrackMsg] = useState("");
   const [highlightOrder, setHighlightOrder] = useState<number | null>(null);
+  const [cartPulse, setCartPulse] = useState(false);
+  const cartBtnRef = useRef<HTMLButtonElement>(null);
+
+  /* Product flies in an arc into the cart bag, shrinking as it lands. */
+  const flyToCart = (img: string, from: HTMLElement | null) => {
+    const target = cartBtnRef.current;
+    if (!from || !target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const a = from.getBoundingClientRect();
+    const b = target.getBoundingClientRect();
+    const size = Math.min(120, Math.max(56, a.width * 0.55));
+    const el = document.createElement("img");
+    el.src = img;
+    el.alt = "";
+    el.setAttribute("aria-hidden", "true");
+    el.style.cssText = `position:fixed;z-index:90;pointer-events:none;left:${a.left + a.width / 2 - size / 2}px;top:${a.top + a.height / 2 - size / 2}px;width:${size}px;height:${size}px;object-fit:cover;border-radius:28%;box-shadow:0 18px 36px rgba(32,21,0,.35);will-change:transform,opacity`;
+    document.body.appendChild(el);
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+    const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    const anim = el.animate([
+      { transform: "translate(0,0) scale(1) rotate(0deg)", opacity: 1 },
+      { transform: `translate(${dx * 0.55}px, ${dy * 0.55 - 110}px) scale(0.55) rotate(-8deg)`, opacity: 1, offset: 0.55 },
+      { transform: `translate(${dx}px, ${dy}px) scale(0.08) rotate(10deg)`, opacity: 0.25 },
+    ], { duration: 850, easing: "cubic-bezier(.22,.9,.3,1)" });
+    anim.onfinish = () => {
+      el.remove();
+      setCartPulse(true);
+      window.setTimeout(() => setCartPulse(false), 450);
+    };
+  };
+  const addItem = (item: CartItem, img: string, from: HTMLElement | null) => {
+    setCart((c) => [...c, item]);
+    flyToCart(img, from);
+    showToast(t.addedToCart);
+  };
 
   useEffect(() => {
     try { localStorage.setItem("msf-cart", JSON.stringify(cart)); } catch { /* ignore */ }
@@ -402,7 +458,7 @@ export function App() {
               <Heart className={`size-5 ${favOnly ? "fill-current" : "fill-[#e11d48] text-[#e11d48]"}`} />
               {favorites.length > 0 && <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-[#201500] text-[11px] font-bold text-[#ffc400]">{favorites.length}</span>}
             </button>
-            <button type="button" aria-label={t.cart} onClick={() => setCartOpen(true)} className="relative grid size-11 place-items-center rounded-full bg-[#201500] text-[#ffc400]">
+            <button ref={cartBtnRef} type="button" aria-label={t.cart} onClick={() => setCartOpen(true)} className={`relative grid size-11 place-items-center rounded-full bg-[#201500] text-[#ffc400] ${cartPulse ? "cart-bump" : ""}`}>
               <ShoppingBag className="size-5" />
               {cartCount > 0 && <span key={cartCount} className="pop absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-[#ff6a00] text-[11px] font-bold text-white">{cartCount}</span>}
             </button>
@@ -511,6 +567,7 @@ export function App() {
                     product={p} lang={lang} t={t}
                     rating={ratingFor(p)} isFav={favorites.includes(p.id)}
                     onSelect={() => setSelected(p)} onToggleFav={() => toggleFav(p)}
+                    onQuickAdd={(from) => addItem({ key: `${p.id}-regular-50%-regular-${Date.now()}`, productId: p.id, name: p.nameEn, size: "regular", sugar: "50%", ice: "regular", qty: 1, unitPrice: p.price }, p.img, from)}
                   />
                 </Reveal>
               ))}
@@ -581,7 +638,7 @@ export function App() {
                 </ul>
                 <div className="mt-5 flex flex-wrap gap-2 border-t border-dashed border-[#fff6d9]/20 pt-4">
                   <a href="tel:+8801700000001" className="inline-flex items-center gap-2 rounded-full bg-[#ffc400] px-4 py-2.5 text-sm font-bold text-[#201500]"><Phone className="size-4 fill-[#16a34a] text-[#16a34a]" /> {t.callUs}: +880 1700-000001</a>
-                  <a href="https://wa.me/8801700000001" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-2.5 text-sm font-bold text-white"><MessageCircle className="size-4 fill-white" /> {t.whatsapp}</a>
+                  <a href="https://wa.me/8801700000001" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-2.5 text-sm font-bold text-white"><img src={BRAND_LOGOS.whatsapp} alt="" aria-hidden="true" className="size-5 object-contain" /> {t.whatsapp}</a>
                   <a href="mailto:hello@mangosunrisefroth.com" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold text-[#fff6d9] ring-1 ring-[#fff6d9]/30"><Mail className="size-4 text-[#6ecbff]" /> {t.emailLabel}</a>
                 </div>
               </div>
@@ -714,18 +771,17 @@ export function App() {
         )}
       </main>
 
-      <footer className="bg-[#201500] py-10 text-[#fff6d9]">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-3">
+      <footer className="bg-[#201500] py-6 text-[#fff6d9]">
+        <div className="mx-auto grid max-w-6xl gap-5 px-4 sm:grid-cols-2 md:grid-cols-[1.3fr_0.7fr_1fr]">
           <div>
-            <button type="button" aria-label={t.home} onClick={goHome} className="font-display rounded-lg text-left text-2xl font-extrabold text-[#ffc400] transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffc400] active:scale-95">MANGO SUNRISE FROTH</button>
-            <p className="mt-2 max-w-xs text-sm font-medium text-[#fff6d9]/70">{lang === "bn" ? "ঢাকায় প্রতিদিন তাজা আমের আনন্দ। সকাল ৯টা – রাত ১১টা।" : "Fresh mango joy, blended daily in Dhaka. 9 AM – 11 PM."}</p>
-            <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-[#fff6d9]/50"><Globe className="size-3.5 text-[#6ecbff]" /> Dhaka · Bangladesh</p>
-            <p className="mt-4 text-xs font-bold uppercase tracking-wider text-[#fff6d9]/50">{t.payments}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {[{ label: t.bkash, cls: "bg-[#e2136e] text-white" }, { label: t.nagad, cls: "bg-[#ee4023] text-white" }, { label: t.cash, cls: "bg-[#16a34a] text-white" }, { label: t.card, cls: "bg-[#1a1f71] text-white" }].map((p) => <span key={p.label} className={`rounded-full px-3 py-1 text-xs font-extrabold ${p.cls}`}>{p.label}</span>)}
+            <button type="button" aria-label={t.home} onClick={goHome} className="font-display rounded-lg text-left text-lg font-extrabold tracking-tight text-[#ffc400] transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffc400] active:scale-95">MANGO SUNRISE FROTH</button>
+            <p className="mt-1 max-w-xs text-[13px] font-medium leading-snug text-[#fff6d9]/70">{lang === "bn" ? "ঢাকায় প্রতিদিন তাজা আম। সকাল ৯টা – রাত ১১টা।" : "Fresh mango, blended daily in Dhaka. 9 AM – 11 PM."}</p>
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5" aria-label={t.payments}>
+              <PaymentLogos compact />
+              <span className="inline-flex h-7 items-center rounded-md bg-[#16a34a] px-2 text-[11px] font-extrabold text-white">৳ {t.cash}</span>
             </div>
           </div>
-          <nav aria-label="Footer" className="flex flex-col items-start gap-2.5 text-sm font-bold">
+          <nav aria-label="Footer" className="flex flex-col items-start gap-1 text-[13px] font-bold">
             <button type="button" onClick={() => document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })} className="transition-opacity hover:opacity-60">{t.menuTitle}</button>
             <button type="button" onClick={() => document.getElementById("offers")?.scrollIntoView({ behavior: "smooth" })} className="transition-opacity hover:opacity-60">{t.offers}</button>
             <button type="button" onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })} className="transition-opacity hover:opacity-60">{t.about}</button>
@@ -733,15 +789,15 @@ export function App() {
             <button type="button" onClick={() => document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" })} className="transition-opacity hover:opacity-60">{t.faq}</button>
             {orders.length > 0 && <button type="button" onClick={() => document.getElementById("orders")?.scrollIntoView({ behavior: "smooth" })} className="transition-opacity hover:opacity-60">{t.myOrders}</button>}
           </nav>
-          <div className="text-sm font-medium text-[#fff6d9]/80">
-            <p className="font-display text-base font-bold text-[#ffc400]">{t.contact}</p>
-            <p className="mt-3 flex items-start gap-2"><MapPin className="mt-0.5 size-4 shrink-0 fill-[#ff6a00] text-[#ff8a5c]" /> {lang === "bn" ? LOCATIONS[0]!.addrBn : LOCATIONS[0]!.addrEn}</p>
-            <p className="mt-2 flex items-center gap-2"><Phone className="size-4 shrink-0 fill-[#22c55e] text-[#22c55e]" /> <a href="tel:+8801700000001" className="hover:underline">+880 1700-000001</a></p>
-            <p className="mt-2 flex items-center gap-2"><Mail className="size-4 shrink-0 text-[#6ecbff]" /> <a href="mailto:hello@mangosunrisefroth.com" className="hover:underline">hello@mangosunrisefroth.com</a></p>
-            <p className="mt-2 flex items-center gap-2"><Clock className="size-4 shrink-0 text-[#ffd166]" /> {t.openDaily}</p>
+          <div className="text-[13px] font-medium leading-snug text-[#fff6d9]/80">
+            <p className="font-display text-sm font-bold text-[#ffc400]">{t.contact}</p>
+            <p className="mt-1.5 flex items-start gap-1.5"><MapPin className="mt-0.5 size-3.5 shrink-0 fill-[#ff6a00] text-[#ff8a5c]" /> {lang === "bn" ? LOCATIONS[0]!.addrBn : LOCATIONS[0]!.addrEn}</p>
+            <p className="mt-1 flex items-center gap-1.5"><Phone className="size-3.5 shrink-0 fill-[#22c55e] text-[#22c55e]" /> <a href="tel:+8801700000001" className="hover:underline">+880 1700-000001</a></p>
+            <p className="mt-1 flex items-center gap-1.5"><Mail className="size-3.5 shrink-0 text-[#6ecbff]" /> <a href="mailto:hello@mangosunrisefroth.com" className="hover:underline">hello@mangosunrisefroth.com</a></p>
+            <p className="mt-1 flex items-center gap-1.5"><Clock className="size-3.5 shrink-0 text-[#ffd166]" /> {t.openDaily}</p>
           </div>
         </div>
-        <div className="mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-[#fff6d9]/15 px-4 pt-5 text-xs font-semibold text-[#fff6d9]/60">
+        <div className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-[#fff6d9]/15 px-4 pt-3.5 text-[11px] font-semibold text-[#fff6d9]/60">
           <p>© 2026 Mango Sunrise Froth · {t.rights}</p>
           <div className="flex gap-4">
             <button type="button" onClick={() => setLegalView("privacy")} className="transition-opacity hover:opacity-70">{t.privacy}</button>
@@ -787,7 +843,7 @@ export function App() {
           isFav={favorites.includes(selected.id)}
           onToggleFav={() => toggleFav(selected)}
           onClose={() => setSelected(null)}
-          onAdd={(item) => { setCart((c) => [...c, item]); setSelected(null); showToast(t.addedToCart); }}
+          onAdd={(item, from) => { setSelected(null); addItem(item, selected.img, from); }}
           onReviewPosted={() => showToast(t.reviewThanks)}
         />
       )}
@@ -826,9 +882,9 @@ export function App() {
   );
 }
 
-function ProductCard({ product: p, lang, t, rating: r, isFav, onSelect, onToggleFav }: {
+function ProductCard({ product: p, lang, t, rating: r, isFav, onSelect, onToggleFav, onQuickAdd }: {
   product: Product; lang: Lang; t: Dict; rating: { rating: number; count: number };
-  isFav: boolean; onSelect: () => void; onToggleFav: () => void;
+  isFav: boolean; onSelect: () => void; onToggleFav: () => void; onQuickAdd: (from: HTMLElement) => void;
 }) {
   const tilt = useTilt<HTMLElement>(7);
   return (
@@ -849,7 +905,7 @@ function ProductCard({ product: p, lang, t, rating: r, isFav, onSelect, onToggle
         <p className="mt-1 line-clamp-2 text-sm font-medium text-[var(--dim)]">{lang === "bn" ? p.descBn : p.descEn}</p>
         <div className="mt-3 flex items-center justify-between">
           <p className="font-display text-2xl font-extrabold">{money(p.price)} <span className="text-xs font-semibold text-[var(--dim)]">· {p.kcal} {t.kcal}</span></p>
-          <button type="button" onClick={onSelect} className="inline-flex items-center gap-1 rounded-full bg-[#ffc400] px-4 py-2.5 font-display text-sm font-extrabold text-[#201500] ring-2 ring-[#201500] transition-transform active:scale-95"><Plus className="size-4" /> {t.add}</button>
+          <button type="button" aria-label={`${t.addToCart}: ${p.nameEn}`} onClick={(e) => onQuickAdd(e.currentTarget.closest("article") ?? e.currentTarget)} className="inline-flex items-center gap-1 rounded-full bg-[#ffc400] px-4 py-2.5 font-display text-sm font-extrabold text-[#201500] ring-2 ring-[#201500] transition-transform active:scale-95"><Plus className="size-4" /> {t.add}</button>
         </div>
       </div>
     </article>
@@ -871,7 +927,7 @@ function Stars({ value, onPick }: { value: number; onPick?: (n: number) => void 
 function ProductSheet({ product, lang, t, reviews, isFav, onToggleFav, onClose, onAdd, onReviewPosted }: {
   product: Product; lang: Lang; t: Dict; reviews: ShopData["reviews"];
   isFav: boolean; onToggleFav: () => void; onClose: () => void;
-  onAdd: (item: CartItem) => void; onReviewPosted: () => void;
+  onAdd: (item: CartItem, from: HTMLElement) => void; onReviewPosted: () => void;
 }) {
   const [size, setSize] = useState<(typeof SIZES)[number]>(SIZES[0]);
   const [sugar, setSugar] = useState<(typeof SUGARS)[number]>("50%");
@@ -947,7 +1003,7 @@ function ProductSheet({ product, lang, t, reviews, isFav, onToggleFav, onClose, 
               <span className="w-8 text-center font-display text-lg font-extrabold" aria-label={t.qty}>{qty}</span>
               <button type="button" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(20, q + 1))} className="grid size-10 place-items-center rounded-full hover:bg-[#fff6d9]"><Plus className="size-5" /></button>
             </div>
-            <button type="button" onClick={() => onAdd({ key: `${product.id}-${size.id}-${sugar}-${ice.id}-${Date.now()}`, productId: product.id, name: product.nameEn, size: size.id, sugar, ice: ice.id, qty, unitPrice })} className="flex-1 rounded-full bg-[#ff6a00] py-3.5 font-display text-base font-extrabold text-white shadow-lg transition-transform active:scale-[0.98]">
+            <button type="button" onClick={(e) => onAdd({ key: `${product.id}-${size.id}-${sugar}-${ice.id}-${Date.now()}`, productId: product.id, name: product.nameEn, size: size.id, sugar, ice: ice.id, qty, unitPrice }, e.currentTarget)} className="flex-1 rounded-full bg-[#ff6a00] py-3.5 font-display text-base font-extrabold text-white shadow-lg transition-transform active:scale-[0.98]">
               {t.addToCart} · {money(unitPrice * qty)}
             </button>
           </div>
@@ -1081,11 +1137,11 @@ function CheckoutSheet({ t, grandTotal, cart, deliveryFee, discount, onClose, on
     onSuccess: (data) => { queryClient.invalidateQueries({ queryKey: ["shop"] }); onDone(data.id); },
     onError: () => setError(t.fillAll),
   });
-  const payOptions: { id: typeof payment; label: string; cls: string }[] = [
-    { id: "Cash on Delivery", label: t.cash, cls: "bg-[#16a34a] text-white" },
-    { id: "bKash", label: t.bkash, cls: "bg-[#e2136e] text-white" },
-    { id: "Nagad", label: t.nagad, cls: "bg-[#ee4023] text-white" },
-    { id: "Card", label: t.card, cls: "bg-[#1a1f71] text-white" },
+  const payOptions: { id: typeof payment; label: string; logo?: string }[] = [
+    { id: "Cash on Delivery", label: t.cash },
+    { id: "bKash", label: t.bkash, logo: BRAND_LOGOS.bkash },
+    { id: "Nagad", label: t.nagad, logo: BRAND_LOGOS.nagad },
+    { id: "Card", label: t.card, logo: BRAND_LOGOS.visa },
   ];
   const slotOptions = [
     { id: "asap", label: t.slotAsap }, { id: "in ~1 hour", label: t.slot1h },
@@ -1108,8 +1164,9 @@ function CheckoutSheet({ t, grandTotal, cart, deliveryFee, discount, onClose, on
             <legend className="mb-2 text-sm font-bold">{t.payment}</legend>
             <div className="grid grid-cols-2 gap-2">
               {payOptions.map((o) => (
-                <button key={o.id} type="button" aria-pressed={payment === o.id} onClick={() => setPayment(o.id)} className={`relative rounded-2xl px-3 py-3.5 font-display text-base font-extrabold tracking-wide transition-all active:scale-[0.98] ${o.cls} ${payment === o.id ? "ring-4 ring-[#201500]" : "opacity-75 hover:opacity-100"}`}>
-                  {o.label}
+                <button key={o.id} type="button" aria-pressed={payment === o.id} onClick={() => setPayment(o.id)} className={`relative flex min-h-[3.25rem] flex-col items-center justify-center gap-1 rounded-2xl bg-white px-3 py-2 font-display text-sm font-extrabold tracking-wide text-[#201500] ring-2 ring-[#201500]/10 transition-all active:scale-[0.98] ${payment === o.id ? "ring-4 ring-[#201500]" : "opacity-80 hover:opacity-100"}`}>
+                  {o.logo ? <img src={o.logo} alt={o.label} loading="lazy" className="h-6 w-auto max-w-[84px] object-contain" /> : <span className="rounded-md bg-[#16a34a] px-2 py-0.5 text-white">৳</span>}
+                  <span>{o.label}{o.id === "Card" ? <img src={BRAND_LOGOS.mastercard} alt="Mastercard" loading="lazy" className="ml-1.5 inline h-4 w-auto object-contain align-middle" /> : null}</span>
                   {payment === o.id && <span className="absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-[#201500] text-[#ffc400]"><Check className="size-4" /></span>}
                 </button>
               ))}
