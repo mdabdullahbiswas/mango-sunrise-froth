@@ -24,8 +24,8 @@ const FIELDS = actionFields<typeof Actions>();
 
 /* Real brand logo files in their original colours — never redrawn/recoloured. */
 const BRAND_LOGOS = {
-  bkash: "https://mfsguide.com/assets/images/logo-bkash.png",
-  nagad: "https://mfsguide.com/assets/images/logo-nagad.png",
+  bkash: "https://mfsguide.com/assets/images/logo-bkash.svg",
+  nagad: "https://logotyp.us/file/nagad.svg",
   rocket: "https://mfsguide.com/assets/images/logo-rocket.png",
   banglaQr: "https://mfsguide.com/assets/images/logo-bangla-qr.png",
   visa: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Visa_Inc._logo_%282021%E2%80%93present%29.svg/120px-Visa_Inc._logo_%282021%E2%80%93present%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
