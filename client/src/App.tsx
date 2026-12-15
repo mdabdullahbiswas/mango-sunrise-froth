@@ -1177,11 +1177,11 @@ function CheckoutSheet({ t, grandTotal, cart, deliveryFee, discount, onClose, on
     onSuccess: (data) => { queryClient.invalidateQueries({ queryKey: ["shop"] }); onDone(data.id); },
     onError: () => setError(t.fillAll),
   });
-  const payOptions: { id: typeof payment; label: string; logo?: string }[] = [
+  const payOptions: { id: typeof payment; label: string; logo?: string; iconOnly?: boolean }[] = [
     { id: "Cash on Delivery", label: t.cash },
-    { id: "bKash", label: t.bkash, logo: BRAND_LOGOS.bkash },
-    { id: "Nagad", label: t.nagad, logo: BRAND_LOGOS.nagad },
-    { id: "Rocket", label: "Rocket", logo: BRAND_LOGOS.rocket },
+    { id: "bKash", label: t.bkash, logo: BRAND_LOGOS.bkash, iconOnly: true },
+    { id: "Nagad", label: t.nagad, logo: BRAND_LOGOS.nagad, iconOnly: true },
+    { id: "Rocket", label: "Rocket", logo: BRAND_LOGOS.rocket, iconOnly: true },
     { id: "Bangla QR", label: "Bangla QR", logo: BRAND_LOGOS.banglaQr },
     { id: "Card", label: t.card, logo: BRAND_LOGOS.visa },
   ];
@@ -1206,9 +1206,9 @@ function CheckoutSheet({ t, grandTotal, cart, deliveryFee, discount, onClose, on
             <legend className="mb-2 text-sm font-bold">{t.payment}</legend>
             <div className="grid grid-cols-2 gap-2">
               {payOptions.map((o) => (
-                <button key={o.id} type="button" aria-pressed={payment === o.id} onClick={() => setPayment(o.id)} className={`relative flex min-h-[3.25rem] flex-col items-center justify-center gap-1 rounded-2xl bg-white px-3 py-2 font-display text-sm font-extrabold tracking-wide text-[#201500] ring-2 ring-[#201500]/10 transition-all active:scale-[0.98] ${payment === o.id ? "ring-4 ring-[#201500]" : "opacity-80 hover:opacity-100"}`}>
-                  {o.logo ? <img src={o.logo} alt={o.label} loading="lazy" className="h-9 w-auto max-w-[110px] object-contain" /> : <span className="rounded-md bg-[#16a34a] px-2 py-0.5 text-white">৳</span>}
-                  <span>{o.label}{o.id === "Card" ? <img src={BRAND_LOGOS.mastercard} alt="Mastercard" loading="lazy" className="ml-1.5 inline h-4 w-auto object-contain align-middle" /> : null}</span>
+                <button key={o.id} type="button" aria-label={o.label} title={o.label} aria-pressed={payment === o.id} onClick={() => setPayment(o.id)} className={`relative flex min-h-[3.25rem] flex-col items-center justify-center gap-1 rounded-2xl bg-white px-3 py-2 font-display text-sm font-extrabold tracking-wide text-[#201500] ring-2 ring-[#201500]/10 transition-all active:scale-[0.98] ${payment === o.id ? "ring-4 ring-[#201500]" : "opacity-80 hover:opacity-100"}`}>
+                  {o.logo ? <img src={o.logo} alt={o.label} loading="lazy" className={`${o.iconOnly ? "h-12 max-w-[140px]" : "h-9 max-w-[110px]"} w-auto object-contain`} /> : <span className="rounded-md bg-[#16a34a] px-2 py-0.5 text-white">৳</span>}
+                  {!o.iconOnly && <span>{o.label}{o.id === "Card" ? <img src={BRAND_LOGOS.mastercard} alt="Mastercard" loading="lazy" className="ml-1.5 inline h-4 w-auto object-contain align-middle" /> : null}</span>}
                   {payment === o.id && <span className="absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-[#201500] text-[#ffc400]"><Check className="size-4" /></span>}
                 </button>
               ))}
