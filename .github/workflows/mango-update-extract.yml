@@ -1,0 +1,34 @@
+name: Mango update extract (temporary)
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip and replace 5 files
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/mango-update
+          mkdir -p /tmp/mango-update
+          unzip -o mango-update-2026-12-15.zip -d /tmp/mango-update
+          echo "Extracted files:"
+          find /tmp/mango-update -type f | sort
+          for target in DATA-PLAN.md bun.lock client/src/App.tsx client/src/theme.css server/src/actions.ts; do
+            src="$(find /tmp/mango-update -type f -path "*/$target" | sort | head -n 1)"
+            if [ -z "$src" ]; then echo "Missing in zip: $target"; exit 1; fi
+            echo "Replacing $target from $src"
+            mkdir -p "$(dirname "$target")"
+            cp "$src" "$target"
+          done
+          rm -f mango-update-2026-12-15.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- DATA-PLAN.md bun.lock client/src/App.tsx client/src/theme.css server/src/actions.ts mango-update-2026-12-15.zip
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "No changes to commit"; exit 1; fi
+          git commit -m "Apply mango update 2026-12-15"
+          git push
