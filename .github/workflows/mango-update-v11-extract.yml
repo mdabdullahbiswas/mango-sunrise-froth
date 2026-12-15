@@ -1,0 +1,51 @@
+name: Mango update v11 extract (temporary)
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract v11 zip and replace files
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/mango-update-v11
+          mkdir -p /tmp/mango-update-v11
+          unzip -o mango-update-2026-12-15-v11.zip -d /tmp/mango-update-v11
+          echo "Extracted files:"
+          find /tmp/mango-update-v11 -type f | sort
+          python3 - <<'PY'
+          import pathlib, shutil, sys
+          root = pathlib.Path('/tmp/mango-update-v11')
+          files = [p for p in root.rglob('*') if p.is_file() and '__MACOSX' not in p.parts and p.name != '.DS_Store']
+          if not files:
+              sys.exit('No files in zip')
+          rels = [p.relative_to(root) for p in files]
+          firsts = {r.parts[0] for r in rels if len(r.parts) > 1}
+          strip = None
+          if len(firsts) == 1 and len(rels) == len([r for r in rels if len(r.parts) > 1]):
+              first = next(iter(firsts))
+              if first not in ('client', 'server', 'drizzle') and ((root / first / 'client').is_dir() or (root / first / 'server').is_dir() or first.startswith('mango-update')):
+                  strip = first
+          print('Stripping prefix:', strip)
+          for src, rel in zip(files, rels):
+              dest_rel = pathlib.Path(*rel.parts[1:]) if strip else rel
+              if str(dest_rel).startswith('.github/workflows/'):
+                  print('Skipping workflow path:', dest_rel)
+                  continue
+              dest = pathlib.Path.cwd() / dest_rel
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              print('Replacing', dest_rel, 'from', src)
+              shutil.copyfile(src, dest)
+          PY
+          rm -f mango-update-2026-12-15-v11.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "No changes to commit"; exit 1; fi
+          git commit -m "Apply mango update v11 2026-12-15"
+          git push
