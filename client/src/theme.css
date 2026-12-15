@@ -160,3 +160,11 @@
 .theme-dark .ring-\[\#201500\]\/10 { --tw-ring-color: rgba(253, 243, 208, 0.12); }
 .theme-dark .bg-\[\#e7f6ec\] { background-color: #14351f; }
 .theme-dark .text-\[\#175c2e\] { color: #8fe3a8; }
+
+/* ---- Professional polish: selection, focus, scrollbar ---- */
+::selection { background: #ff6a00; color: #ffffff; }
+:focus-visible { outline: 3px solid #ff6a00; outline-offset: 2px; border-radius: 6px; }
+html { scrollbar-width: thin; scrollbar-color: #ffb300 transparent; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: #ffb300; border-radius: 999px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-track { background: transparent; }

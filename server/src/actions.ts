@@ -12,13 +12,11 @@ const orderItemSchema = z.object({
   unitPrice: z.number().min(0).max(1000),
 });
 
+// Only non-personal order fields leave the server: customer name, phone,
+// address, payment method and notes stay in the database and are never
+// returned to viewers.
 const orderShape = z.object({
   id: z.number(),
-  customerName: z.string(),
-  phone: z.string(),
-  address: z.string(),
-  payment: z.string(),
-  note: z.string(),
   items: z.array(orderItemSchema),
   total: z.number(),
   status: z.string(),
@@ -59,11 +57,6 @@ export const Actions = {
           } catch { items = []; }
           return {
             id: o.id,
-            customerName: o.customerName,
-            phone: o.phone,
-            address: o.address,
-            payment: o.payment,
-            note: o.note,
             items,
             total: o.total,
             status: o.status,
@@ -91,12 +84,15 @@ export const Actions = {
       address: z.string().trim().min(5).max(300),
       payment: z.enum(["Cash on Delivery", "bKash", "Nagad", "Card"]),
       note: z.string().trim().max(300).default(""),
+      deliveryFee: z.number().min(0).max(500).default(0),
+      discount: z.number().min(0).max(10000).default(0),
       items: z.array(orderItemSchema).min(1).max(30),
     }),
     response: z.object({ id: z.number(), total: z.number() }),
     async handler(ctx, args) {
       const db = ctx.db<typeof schema>();
-      const total = args.items.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+      const itemsTotal = args.items.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+      const total = Math.max(0, itemsTotal + args.deliveryFee - Math.min(args.discount, itemsTotal));
       const rounded = Math.round(total * 100) / 100;
       const [row] = await db.insert(schema.orders).values({
         customerName: args.customerName,
