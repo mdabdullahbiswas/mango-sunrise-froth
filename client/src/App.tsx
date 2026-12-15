@@ -87,20 +87,20 @@ interface Product {
 }
 
 const PRODUCTS: Product[] = [
-  { id: "sunrise-froth", nameEn: "Mango Sunrise Froth", nameBn: "ম্যাংগো সানরাইজ ফ্রথ", descEn: "Whipped Alphonso mango, citrus foam, fresh mango cubes.", descBn: "ফেটানো আলফোনসো আম, সাইট্রাস ফোম, তাজা আমের টুকরো।", price: 220, category: "signature", kcal: 240, baseRating: 4.9, img: sunriseImg, dairy: true, tagEn: "Signature", tagBn: "সিগনেচার" },
-  { id: "alphonso-classic", nameEn: "Alphonso Classic Smoothie", nameBn: "আলফোনসো ক্লাসিক স্মুদি", descEn: "Thick, creamy, pure mango with yogurt silk.", descBn: "ঘন, ক্রিমি — দইয়ের মসৃণতায় খাঁটি আম।", price: 180, category: "smoothie", kcal: 260, baseRating: 4.8, img: classicImg, dairy: true },
-  { id: "royal-lassi", nameEn: "Royal Mango Lassi", nameBn: "রয়েল ম্যাংগো লাচ্ছি", descEn: "Rich curd, ripe mango, saffron, pistachio.", descBn: "ঘন দই, পাকা আম, জাফরান ও পেস্তা।", price: 160, category: "lassi", kcal: 280, baseRating: 4.9, img: royalImg, dairy: true, tagEn: "Bestseller", tagBn: "বেস্টসেলার" },
-  { id: "garden-lassi", nameEn: "Garden Mango Lassi", nameBn: "গার্ডেন ম্যাংগো লাচ্ছি", descEn: "Light lassi, mint, mango chunks, cardamom.", descBn: "হালকা লাচ্ছি, পুদিনা, আমের টুকরো, এলাচ।", price: 150, category: "lassi", kcal: 230, baseRating: 4.7, img: lassiImg, dairy: true },
-  { id: "coconut-cloud", nameEn: "Coconut Cloud Mango", nameBn: "কোকোনাট ক্লাউড ম্যাংগো", descEn: "Mango in coconut-milk cloud, toasted coconut.", descBn: "নারকেল দুধের ফোমে আম, ভাজা নারকেল কুচি।", price: 200, category: "smoothie", kcal: 250, baseRating: 4.8, img: coconutImg, dairy: false },
-  { id: "coco-silk", nameEn: "Coco Silk Cooler", nameBn: "কোকো সিল্ক কুলার", descEn: "Silky coconut-mango cooler, mango wedge on top.", descBn: "মসৃণ নারকেল-আমের কুলার, উপরে আমের ফালি।", price: 190, category: "smoothie", kcal: 220, baseRating: 4.7, img: cloudImg, dairy: false },
-  { id: "fresh-press", nameEn: "Fresh Press Mango Juice", nameBn: "ফ্রেশ প্রেস ম্যাংগো জুস", descEn: "Cold-pressed daily. Mango and ice only.", descBn: "প্রতিদিন কোল্ড-প্রেস। শুধু আম আর বরফ।", price: 120, category: "fresh", kcal: 160, baseRating: 4.6, img: freshImg, dairy: false, tagEn: "No added syrup", tagBn: "সিরাপ ছাড়া" },
-  { id: "passion-spark", nameEn: "Passion Mango Spark", nameBn: "প্যাশন ম্যাংগো স্পার্ক", descEn: "Sparkling mango, passion fruit, popping boba.", descBn: "ঝকঝকে আম, প্যাশন ফল, পপিং বোবা।", price: 210, category: "fresh", kcal: 180, baseRating: 4.8, img: sparkImg, dairy: false },
-  { id: "golden-hour", nameEn: "Golden Hour Shake", nameBn: "গোল্ডেন আওয়ার শেক", descEn: "Mango shake, diced mango, fresh mint.", descBn: "আমের শেক, আমের টুকরো, তাজা পুদিনা।", price: 195, category: "signature", kcal: 290, baseRating: 4.7, img: goldImg, dairy: true },
+  { id: "sunrise-froth", nameEn: "Mango Sunrise Froth", nameBn: "ম্যাংগো সানরাইজ ফ্রথ", descEn: "Velvety Alphonso mango topped with citrus foam and fresh mango cubes.", descBn: "মোলায়েম আলফোনসো আমের ওপর সাইট্রাস ফোম ও তাজা আমের টুকরো।", price: 220, category: "signature", kcal: 240, baseRating: 4.9, img: sunriseImg, dairy: true, tagEn: "Signature", tagBn: "সিগনেচার" },
+  { id: "alphonso-classic", nameEn: "Alphonso Classic Smoothie", nameBn: "আলফোনসো ক্লাসিক স্মুদি", descEn: "Rich and creamy, made with pure mango and silky yogurt.", descBn: "খাঁটি আম ও মসৃণ দইয়ে তৈরি ঘন, ক্রিমি স্মুদি।", price: 180, category: "smoothie", kcal: 260, baseRating: 4.8, img: classicImg, dairy: true },
+  { id: "royal-lassi", nameEn: "Royal Mango Lassi", nameBn: "রয়েল ম্যাংগো লাচ্ছি", descEn: "Thick curd blended with ripe mango, saffron and pistachio.", descBn: "ঘন দইয়ের সঙ্গে পাকা আম, জাফরান ও পেস্তার সমন্বয়।", price: 160, category: "lassi", kcal: 280, baseRating: 4.9, img: royalImg, dairy: true, tagEn: "Bestseller", tagBn: "বেস্টসেলার" },
+  { id: "garden-lassi", nameEn: "Garden Mango Lassi", nameBn: "গার্ডেন ম্যাংগো লাচ্ছি", descEn: "A light lassi with mint, mango pieces and a hint of cardamom.", descBn: "পুদিনা, আমের টুকরো ও এলাচের সুবাসে হালকা লাচ্ছি।", price: 150, category: "lassi", kcal: 230, baseRating: 4.7, img: lassiImg, dairy: true },
+  { id: "coconut-cloud", nameEn: "Coconut Cloud Mango", nameBn: "কোকোনাট ক্লাউড ম্যাংগো", descEn: "Mango folded into a coconut-milk cloud, finished with toasted coconut.", descBn: "নারকেল দুধের মোলায়েম ফোমে আম, ওপরে ভাজা নারকেল কুচি।", price: 200, category: "smoothie", kcal: 250, baseRating: 4.8, img: coconutImg, dairy: false },
+  { id: "coco-silk", nameEn: "Coco Silk Cooler", nameBn: "কোকো সিল্ক কুলার", descEn: "A silky coconut and mango cooler, garnished with a mango wedge.", descBn: "নারকেল ও আমের মসৃণ কুলার, ওপরে আমের ফালি।", price: 190, category: "smoothie", kcal: 220, baseRating: 4.7, img: cloudImg, dairy: false },
+  { id: "fresh-press", nameEn: "Fresh Press Mango Juice", nameBn: "ফ্রেশ প্রেস ম্যাংগো জুস", descEn: "Cold-pressed fresh every day — just mango and ice.", descBn: "প্রতিদিন তাজা কোল্ড-প্রেস করা — শুধু আম ও বরফ।", price: 120, category: "fresh", kcal: 160, baseRating: 4.6, img: freshImg, dairy: false, tagEn: "No added syrup", tagBn: "কৃত্রিম সিরাপমুক্ত" },
+  { id: "passion-spark", nameEn: "Passion Mango Spark", nameBn: "প্যাশন ম্যাংগো স্পার্ক", descEn: "Sparkling mango with passion fruit and popping boba.", descBn: "প্যাশন ফল ও পপিং বোবার সঙ্গে ঝকঝকে আমের স্বাদ।", price: 210, category: "fresh", kcal: 180, baseRating: 4.8, img: sparkImg, dairy: false },
+  { id: "golden-hour", nameEn: "Golden Hour Shake", nameBn: "গোল্ডেন আওয়ার শেক", descEn: "A classic mango shake with diced mango and fresh mint.", descBn: "আমের টুকরো ও তাজা পুদিনাসহ ক্লাসিক আমের শেক।", price: 195, category: "signature", kcal: 290, baseRating: 4.7, img: goldImg, dairy: true },
 ];
 
 const SIZES = [
-  { id: "regular", en: "Regular", bn: "রেগুলার", delta: 0, ml: "350ml" },
-  { id: "large", en: "Large", bn: "লার্জ", delta: 60, ml: "500ml" },
+  { id: "regular", en: "Regular", bn: "সাধারণ", delta: 0, ml: "350ml" },
+  { id: "large", en: "Large", bn: "বড়", delta: 60, ml: "500ml" },
 ] as const;
 const SUGARS = ["0%", "30%", "50%", "70%", "100%"] as const;
 const ICES = [
@@ -112,94 +112,96 @@ const ICES = [
 
 const T = {
   en: {
-    orderNow: "Order Now", exploreMenu: "Explore Menu", heroSub: "Fresh mango, whipped to order — your size, sugar and ice.",
-    fresh100: "100% fresh mango", noSyrup: "No artificial syrup", min15: "Ready in ~15 min",
-    searchPh: "Search mango drinks…", all: "All", signature: "Signature", smoothie: "Smoothies", lassi: "Lassi", fresh: "Fresh & Fizzy",
-    favorites: "Favorites", menuTitle: "The Mango Menu", menuSub: "Tap a drink to customise size, sugar and ice.",
-    add: "Add", kcal: "kcal", noResults: "No drinks match your search.", clearFilters: "Clear filters",
-    size: "Size", sugar: "Sugar level", ice: "Ice level", qty: "Quantity", addToCart: "Add to cart",
-    reviews: "Reviews", noReviews: "No reviews yet — be the first to share yours.",
-    yourName: "Your name", yourReview: "Write your review…", postReview: "Post review", reviewThanks: "Thanks! Your review is live.",
-    cart: "Your Cart", cartEmpty: "Your cart is empty — add a drink you love.", subtotal: "Subtotal", delivery: "Delivery", free: "FREE", total: "Total",
-    checkout: "Checkout", name: "Full name", phone: "Phone number", address: "Delivery address", payment: "Payment method",
-    note: "Note (optional)", notePh: "Anything we should know?", placeOrder: "Place order", ordering: "Placing order…",
-    orderDone: "Order confirmed!", orderDoneSub: "We're blending now — we'll call shortly.", orderNo: "Order",
-    myOrders: "My Orders", items: "items", viewCart: "View cart", continueShopping: "Continue shopping",
-    addedToCart: "Added to cart", removedFav: "Removed from favorites", addedFav: "Saved to favorites",
-    whyTitle: "Why Mango Sunrise?", step1T: "You customise", step1D: "Size, sugar, ice — your call.",
-    step2T: "We blend fresh", step2D: "Blended only after you order.",
-    step3T: "Fast to your door", step3D: "Chilled, at your door in 30–45 min.",
-    visitTitle: "Visit Us", visitSub: "Three spots across Dhaka.",
-    openDaily: "Open daily 9 AM – 11 PM", callUs: "Call to order",
-    reviewsTitle: "What Mango Lovers Say", cash: "Cash on Delivery", bkash: "bKash", nagad: "Nagad", card: "Card",
-    fillAll: "Please fill in name, phone and address.", onlyFavs: "Showing favorites only",
+    orderNow: "Order now", exploreMenu: "Explore the menu", heroSub: "Fresh mango, blended to order — exactly your size, sweetness and ice.",
+    fresh100: "100% fresh mango", noSyrup: "No artificial syrup", min15: "Ready in about 15 minutes",
+    searchPh: "Search mango drinks…", all: "All drinks", signature: "Signature", smoothie: "Smoothies", lassi: "Lassi", fresh: "Fresh & fizzy",
+    favorites: "Favourites", menuTitle: "Our Mango Menu", menuSub: "Select a drink to choose your size, sweetness and ice level.",
+    add: "Add", kcal: "kcal", noResults: "No drinks match your search.", clearFilters: "Clear all filters",
+    size: "Size", sugar: "Sweetness", ice: "Ice", qty: "Quantity", addToCart: "Add to cart",
+    reviews: "Customer reviews", noReviews: "No reviews yet. Be the first to share your experience.",
+    yourName: "Your name", yourReview: "Share your experience…", postReview: "Submit review", reviewThanks: "Thank you! Your review has been published.",
+    cart: "Your cart", cartEmpty: "Your cart is empty. Add a drink you love to get started.", subtotal: "Subtotal", delivery: "Delivery charge", free: "Free", total: "Total payable",
+    checkout: "Checkout", name: "Full name", phone: "Mobile number", address: "Delivery address", payment: "Payment method",
+    note: "Order note (optional)", notePh: "Any special instructions for us?", placeOrder: "Confirm order", ordering: "Confirming your order…",
+    orderDone: "Your order is confirmed!", orderDoneSub: "We are preparing your drinks and will call you shortly.", orderNo: "Order no.",
+    myOrders: "My orders", items: "items", viewCart: "View cart", continueShopping: "Continue browsing",
+    addedToCart: "Added to your cart", removedFav: "Removed from favourites", addedFav: "Saved to favourites",
+    whyTitle: "Why Mango Sunrise Froth?", step1T: "Made your way", step1D: "Choose your size, sweetness and ice level.",
+    step2T: "Blended fresh", step2D: "We prepare your drink only after you order.",
+    step3T: "Delivered chilled", step3D: "At your door within 30–45 minutes.",
+    visitTitle: "Visit us", visitSub: "Find us at three locations across Dhaka.",
+    openDaily: "Open daily, 9:00 AM – 11:00 PM", callUs: "Call to order",
+    reviewsTitle: "What our customers say", cash: "Cash on delivery", bkash: "bKash", nagad: "Nagad", card: "Card",
+    fillAll: "Please provide your name, mobile number and delivery address.", onlyFavs: "Showing favourites only",
     about: "About", faq: "FAQ", offers: "Offers", contact: "Contact", darkMode: "Dark mode", lightMode: "Light mode", home: "Mango Sunrise Froth — go to home",
-    aboutTitle: "Sunshine, blended to order",
-    aboutText: "Ripe Alphonso and Himsagar mangoes, sourced every morning and blended only after you order. No artificial syrup — ever.",
-    deliveryTitle: "Delivery, sorted",
-    deliveryArea: "Delivering all across Dhaka", deliveryTime: "30–45 minutes, served chilled",
-    deliveryFeeText: "Delivery fee ৳40", freeOver: "FREE delivery on orders ৳800+",
-    offersTitle: "Offers & Mango Club",
-    offer1T: "Free delivery over ৳800", offer1D: "Cart over ৳800? Delivery is free, automatically.",
-    offer2T: "Mango Club points", offer2D: "1 point per ৳10 on every confirmed order.",
-    yourPoints: "Your Mango Club balance", points: "points", noPoints: "Order your first drink to start earning points.",
+    aboutTitle: "Fresh sunshine in every glass",
+    aboutText: "We select ripe Alphonso and Himsagar mangoes every morning and blend them only after you order — never with artificial syrup.",
+    deliveryTitle: "Delivery information",
+    deliveryArea: "Delivery available across Dhaka", deliveryTime: "Delivered chilled within 30–45 minutes",
+    deliveryFeeText: "Delivery charge: ৳40", freeOver: "Free delivery on orders of ৳800 or more",
+    offersTitle: "Offers and Mango Club",
+    offer1T: "Free delivery on orders of ৳800+", offer1D: "The delivery charge is removed automatically at checkout.",
+    offer2T: "Mango Club points", offer2D: "Earn 1 point for every ৳10 on each confirmed order.",
+    yourPoints: "Your Mango Club balance", points: "points", noPoints: "Place your first order to start earning points.",
     faqTitle: "Frequently asked questions",
-    trackPh: "Order number, e.g. 12", trackBtn: "Track", trackNotFound: "No order found with that number yet.",
-    stConfirmed: "Confirmed", stBlending: "Blending", stOnWay: "On the way", stDelivered: "Delivered",
-    addForFree: "Add", freeHint: "more for FREE delivery",
-    payments: "We accept", rights: "All rights reserved.", privacy: "Privacy Policy", terms: "Terms of Service",
-    emailLabel: "Email us", sort: "Sort drinks", sortPopular: "Most popular", sortPriceLow: "Price: low to high", sortPriceHigh: "Price: high to low", sortRating: "Top rated",
-    promo: "Promo code", promoPh: "e.g. MANGO10", apply: "Apply", discount: "Discount", promoApplied: "Promo applied", promoInvalid: "That code isn't valid.",
-    reorder: "Order again", copyAddress: "Copy address", copied: "Address copied", backTop: "Back to top",
-    containsMilk: "Contains milk", dairyFree: "Dairy-free", whatsapp: "WhatsApp",
-    slot: "Delivery time", slotAsap: "As soon as possible", slot1h: "In about 1 hour", slot2h: "In about 2 hours", slotEvening: "This evening",
-    privacyText: "We use your name, phone and address only to deliver your order — never sold. Order history is saved for tracking and Mango Club points. Questions: hello@mangosunrisefroth.com",
-    termsText: "Preparation starts right after ordering — cancel by phone within 5 minutes. Something wrong? Tell us within an hour for a remake or refund.",
+    trackPh: "Enter order number, e.g. 12", trackBtn: "Track order", trackNotFound: "We could not find an order with that number.",
+    stConfirmed: "Order confirmed", stBlending: "Being prepared", stOnWay: "Out for delivery", stDelivered: "Delivered",
+    addForFree: "Add", freeHint: "more to enjoy free delivery",
+    payments: "Accepted payment methods", rights: "All rights reserved.", privacy: "Privacy policy", terms: "Terms of service",
+    emailLabel: "Email us", sort: "Sort by", sortPopular: "Most popular", sortPriceLow: "Price: low to high", sortPriceHigh: "Price: high to low", sortRating: "Highest rated",
+    promo: "Promo code", promoPh: "e.g. MANGO10", apply: "Apply", discount: "Discount", promoApplied: "Promo code applied successfully.", promoInvalid: "This promo code is not valid.",
+    reorder: "Order again", copyAddress: "Copy address", copied: "Address copied to clipboard.", backTop: "Back to top",
+    containsMilk: "Contains dairy", dairyFree: "Dairy-free", whatsapp: "WhatsApp",
+    slot: "Preferred delivery time", slotAsap: "As soon as possible", slot1h: "In approximately 1 hour", slot2h: "In approximately 2 hours", slotEvening: "This evening",
+    privacyText: "Your name, mobile number and address are used solely to process and deliver your order. We never sell your personal information. Your order history is retained for order tracking and Mango Club points. For any questions, please contact hello@mangosunrisefroth.com.",
+    close: "Close", details: "View details", photo: "Photo", star: "star", stars: "stars", reviewCount: "reviews",
+    termsText: "Preparation begins immediately after your order is confirmed. To cancel, please call us within 5 minutes. If anything is wrong with your order, let us know within one hour and we will remake it or arrange a refund.",
   },
   bn: {
-    orderNow: "অর্ডার করুন", exploreMenu: "মেনু দেখুন", heroSub: "অর্ডারের পরই তাজা আম ব্লেন্ড — সাইজ, চিনি, বরফ আপনার পছন্দে।",
-    fresh100: "১০০% তাজা আম", noSyrup: "কৃত্রিম সিরাপ নেই", min15: "প্রায় ১৫ মিনিটে তৈরি",
-    searchPh: "আমের ড্রিংক খুঁজুন…", all: "সব", signature: "সিগনেচার", smoothie: "স্মুদি", lassi: "লাচ্ছি", fresh: "ফ্রেশ ও ফিজি",
-    favorites: "পছন্দের তালিকা", menuTitle: "আমের মেনু", menuSub: "ড্রিংকে ট্যাপ করে সাইজ, চিনি, বরফ ঠিক করুন।",
-    add: "যোগ করুন", kcal: "ক্যালরি", noResults: "আপনার খোঁজের সাথে কোনো ড্রিংক মেলেনি।", clearFilters: "ফিল্টার মুছুন",
-    size: "সাইজ", sugar: "চিনির মাত্রা", ice: "বরফের মাত্রা", qty: "পরিমাণ", addToCart: "কার্টে যোগ করুন",
-    reviews: "রিভিউ", noReviews: "এখনো কোনো রিভিউ নেই — প্রথম হয়ে আপনার অভিজ্ঞতা জানান।",
-    yourName: "আপনার নাম", yourReview: "আপনার রিভিউ লিখুন…", postReview: "রিভিউ দিন", reviewThanks: "ধন্যবাদ! আপনার রিভিউ প্রকাশিত হয়েছে।",
-    cart: "আপনার কার্ট", cartEmpty: "আপনার কার্ট এখনো খালি — পছন্দের একটি ড্রিংক যোগ করুন।", subtotal: "সাবটোটাল", delivery: "ডেলিভারি", free: "ফ্রি", total: "মোট",
-    checkout: "চেকআউট", name: "পুরো নাম", phone: "ফোন নম্বর", address: "ডেলিভারির ঠিকানা", payment: "পেমেন্ট মাধ্যম",
-    note: "নোট (ঐচ্ছিক)", notePh: "আমাদের জানানোর কিছু আছে?", placeOrder: "অর্ডার করুন", ordering: "অর্ডার হচ্ছে…",
-    orderDone: "অর্ডার নিশ্চিত হয়েছে!", orderDoneSub: "ব্লেন্ড হচ্ছে — শীঘ্রই ফোনে জানাব।", orderNo: "অর্ডার",
-    myOrders: "আমার অর্ডার", items: "টি আইটেম", viewCart: "কার্ট দেখুন", continueShopping: "আরও কিনুন",
-    addedToCart: "কার্টে যোগ হয়েছে", removedFav: "পছন্দ থেকে সরানো হয়েছে", addedFav: "পছন্দে সেভ হয়েছে",
-    whyTitle: "কেন ম্যাংগো সানরাইজ?", step1T: "আপনি কাস্টমাইজ করেন", step1D: "সাইজ, চিনি, বরফ — সিদ্ধান্ত আপনার।",
-    step2T: "আমরা তাজা ব্লেন্ড করি", step2D: "অর্ডারের পরই ব্লেন্ড করা হয়।",
-    step3T: "দ্রুত আপনার দরজায়", step3D: "ঠান্ডা ডেলিভারি ৩০–৪৫ মিনিটে।",
-    visitTitle: "আমাদের ঠিকানা", visitSub: "ঢাকায় আমাদের তিনটি ঠিকানা।",
-    openDaily: "প্রতিদিন সকাল ৯টা – রাত ১১টা খোলা", callUs: "অর্ডারে কল করুন",
-    reviewsTitle: "আমপ্রেমীরা যা বললেন", cash: "ক্যাশ অন ডেলিভারি", bkash: "বিকাশ", nagad: "নগদ", card: "কার্ড",
-    fillAll: "নাম, ফোন ও ঠিকানা ঠিকমতো দিন।", onlyFavs: "শুধু পছন্দের ড্রিংক দেখানো হচ্ছে",
-    about: "আমাদের কথা", faq: "সাধারণ প্রশ্ন", offers: "অফার", contact: "যোগাযোগ", darkMode: "ডার্ক মোড", lightMode: "লাইট মোড", home: "ম্যাংগো সানরাইজ ফ্রথ — হোমে যান",
-    aboutTitle: "অর্ডার পেলেই ব্লেন্ড করা রোদ্দুর",
-    aboutText: "প্রতিদিন সকালে বাছাই করা পাকা আলফোনসো ও হিমসাগর আম, অর্ডারের পরই ব্লেন্ড। কৃত্রিম সিরাপ কখনোই নয়।",
-    deliveryTitle: "ডেলিভারির সব তথ্য",
-    deliveryArea: "ঢাকার সব এলাকায় ডেলিভারি", deliveryTime: "৩০–৪৫ মিনিটে, ঠান্ডা অবস্থায়",
-    deliveryFeeText: "ডেলিভারি চার্জ ৳৪০", freeOver: "৳৮০০+ অর্ডারে ডেলিভারি সম্পূর্ণ ফ্রি",
-    offersTitle: "অফার ও ম্যাংগো ক্লাব",
-    offer1T: "৳৮০০+ অর্ডারে ফ্রি ডেলিভারি", offer1D: "কার্ট ৳৮০০+ হলেই ডেলিভারি ফ্রি, নিজে থেকেই।",
-    offer2T: "ম্যাংগো ক্লাব পয়েন্ট", offer2D: "প্রতি ৳১০-তে ১ পয়েন্ট, প্রতিটি অর্ডারে।",
-    yourPoints: "আপনার ম্যাংগো ক্লাব ব্যালেন্স", points: "পয়েন্ট", noPoints: "প্রথম ড্রিংক অর্ডার করলেই পয়েন্ট জমা শুরু হবে।",
+    orderNow: "অর্ডার করুন", exploreMenu: "মেনু দেখুন", heroSub: "অর্ডারের পরই তাজা আম ব্লেন্ড করা হয় — পরিমাণ, মিষ্টি ও বরফ সম্পূর্ণ আপনার পছন্দ অনুযায়ী।",
+    fresh100: "১০০% তাজা আম", noSyrup: "কৃত্রিম সিরাপমুক্ত", min15: "প্রায় ১৫ মিনিটে প্রস্তুত",
+    searchPh: "পছন্দের পানীয় খুঁজুন…", all: "সব পানীয়", signature: "সিগনেচার", smoothie: "স্মুদি", lassi: "লাচ্ছি", fresh: "তাজা ও ঝকঝকে",
+    favorites: "পছন্দের তালিকা", menuTitle: "আমাদের আমের মেনু", menuSub: "পছন্দের পানীয় নির্বাচন করে পরিমাণ, মিষ্টি ও বরফের মাত্রা ঠিক করুন।",
+    add: "যোগ করুন", kcal: "কিলোক্যালরি", noResults: "আপনার অনুসন্ধানের সঙ্গে কোনো পানীয় মেলেনি।", clearFilters: "সব ফিল্টার মুছুন",
+    size: "পরিমাণ", sugar: "মিষ্টির মাত্রা", ice: "বরফের মাত্রা", qty: "সংখ্যা", addToCart: "কার্টে যোগ করুন",
+    reviews: "গ্রাহকদের মতামত", noReviews: "এখনো কোনো মতামত পাওয়া যায়নি। আপনার অভিজ্ঞতা জানিয়ে প্রথম মতামতটি দিন।",
+    yourName: "আপনার নাম", yourReview: "আপনার অভিজ্ঞতা লিখুন…", postReview: "মতামত জমা দিন", reviewThanks: "ধন্যবাদ! আপনার মতামত প্রকাশিত হয়েছে।",
+    cart: "আপনার কার্ট", cartEmpty: "আপনার কার্ট এখনো খালি। শুরু করতে পছন্দের একটি পানীয় যোগ করুন।", subtotal: "উপমোট", delivery: "ডেলিভারি চার্জ", free: "সম্পূর্ণ ফ্রি", total: "সর্বমোট পরিশোধযোগ্য",
+    checkout: "চেকআউট", name: "সম্পূর্ণ নাম", phone: "মোবাইল নম্বর", address: "ডেলিভারির ঠিকানা", payment: "পরিশোধের মাধ্যম",
+    note: "অর্ডারের নির্দেশনা (ঐচ্ছিক)", notePh: "বিশেষ কোনো নির্দেশনা থাকলে লিখুন", placeOrder: "অর্ডার নিশ্চিত করুন", ordering: "অর্ডার নিশ্চিত করা হচ্ছে…",
+    orderDone: "আপনার অর্ডার নিশ্চিত হয়েছে!", orderDoneSub: "আপনার পানীয় প্রস্তুত করা হচ্ছে। শীঘ্রই ফোনে যোগাযোগ করা হবে।", orderNo: "অর্ডার নম্বর",
+    myOrders: "আমার অর্ডারসমূহ", items: "টি পানীয়", viewCart: "কার্ট দেখুন", continueShopping: "মেনুতে ফিরে যান",
+    addedToCart: "কার্টে যোগ করা হয়েছে", removedFav: "পছন্দের তালিকা থেকে সরানো হয়েছে", addedFav: "পছন্দের তালিকায় সংরক্ষিত হয়েছে",
+    whyTitle: "কেন ম্যাংগো সানরাইজ ফ্রথ?", step1T: "আপনার পছন্দ অনুযায়ী", step1D: "পরিমাণ, মিষ্টি ও বরফের মাত্রা নিজেই নির্ধারণ করুন।",
+    step2T: "তাজা ব্লেন্ড করা হয়", step2D: "অর্ডার পাওয়ার পরই আপনার পানীয় প্রস্তুত করা হয়।",
+    step3T: "ঠান্ডা অবস্থায় ডেলিভারি", step3D: "৩০–৪৫ মিনিটের মধ্যে আপনার ঠিকানায় পৌঁছে দেওয়া হয়।",
+    visitTitle: "আমাদের শাখাসমূহ", visitSub: "ঢাকায় আমাদের তিনটি শাখায় আপনাকে স্বাগতম।",
+    openDaily: "প্রতিদিন সকাল ৯:০০টা – রাত ১১:০০টা পর্যন্ত খোলা", callUs: "অর্ডারের জন্য কল করুন",
+    reviewsTitle: "গ্রাহকরা যা বলেছেন", cash: "ডেলিভারির সময় নগদ পরিশোধ", bkash: "বিকাশ", nagad: "নগদ", card: "কার্ড",
+    fillAll: "অনুগ্রহ করে আপনার নাম, মোবাইল নম্বর ও ডেলিভারির ঠিকানা দিন।", onlyFavs: "শুধু পছন্দের পানীয় দেখানো হচ্ছে",
+    about: "আমাদের সম্পর্কে", faq: "সাধারণ জিজ্ঞাসা", offers: "বিশেষ অফার", contact: "যোগাযোগ", darkMode: "ডার্ক মোড চালু করুন", lightMode: "লাইট মোড চালু করুন", home: "ম্যাংগো সানরাইজ ফ্রথ — মূল পৃষ্ঠায় যান",
+    aboutTitle: "প্রতিটি গ্লাসে তাজা আমের স্বাদ",
+    aboutText: "প্রতিদিন সকালে বাছাই করা পাকা আলফোনসো ও হিমসাগর আম অর্ডার পাওয়ার পরই ব্লেন্ড করা হয়। আমরা কখনোই কৃত্রিম সিরাপ ব্যবহার করি না।",
+    deliveryTitle: "ডেলিভারি সংক্রান্ত তথ্য",
+    deliveryArea: "ঢাকার সর্বত্র ডেলিভারি সুবিধা", deliveryTime: "৩০–৪৫ মিনিটের মধ্যে ঠান্ডা অবস্থায় ডেলিভারি",
+    deliveryFeeText: "ডেলিভারি চার্জ: ৳৪০", freeOver: "৳৮০০ বা তার বেশি অর্ডারে ডেলিভারি সম্পূর্ণ ফ্রি",
+    offersTitle: "বিশেষ অফার ও ম্যাংগো ক্লাব",
+    offer1T: "৳৮০০+ অর্ডারে সম্পূর্ণ ফ্রি ডেলিভারি", offer1D: "চেকআউটের সময় ডেলিভারি চার্জ স্বয়ংক্রিয়ভাবে বাদ যাবে।",
+    offer2T: "ম্যাংগো ক্লাব পয়েন্ট", offer2D: "প্রতিটি নিশ্চিত অর্ডারে প্রতি ৳১০-এর জন্য অর্জন করুন ১ পয়েন্ট।",
+    yourPoints: "আপনার ম্যাংগো ক্লাব পয়েন্ট", points: "পয়েন্ট", noPoints: "প্রথম অর্ডার করলেই পয়েন্ট অর্জন শুরু হবে।",
     faqTitle: "সাধারণ জিজ্ঞাসা",
-    trackPh: "অর্ডার নম্বর লিখুন, যেমন ১২", trackBtn: "ট্র্যাক করুন", trackNotFound: "এই নম্বরে কোনো অর্ডার পাওয়া যায়নি।",
-    stConfirmed: "নিশ্চিত হয়েছে", stBlending: "তৈরি হচ্ছে", stOnWay: "পথে আছে", stDelivered: "ডেলিভারি সম্পন্ন",
-    addForFree: "আরও", freeHint: "যোগ করলেই ফ্রি ডেলিভারি",
-    payments: "পেমেন্ট মাধ্যম", rights: "সর্বস্বত্ব সংরক্ষিত।", privacy: "গোপনীয়তা নীতি", terms: "শর্তাবলি",
-    emailLabel: "ইমেইল করুন", sort: "সাজান", sortPopular: "সবচেয়ে জনপ্রিয়", sortPriceLow: "দাম: কম থেকে বেশি", sortPriceHigh: "দাম: বেশি থেকে কম", sortRating: "সেরা রেটিং",
-    promo: "প্রোমো কোড", promoPh: "যেমন MANGO10", apply: "প্রয়োগ করুন", discount: "ছাড়", promoApplied: "প্রোমো প্রয়োগ হয়েছে", promoInvalid: "এই কোডটি সঠিক নয়।",
-    reorder: "আবার অর্ডার করুন", copyAddress: "ঠিকানা কপি করুন", copied: "ঠিকানা কপি হয়েছে", backTop: "উপরে যান",
-    containsMilk: "দুধ আছে", dairyFree: "দুধমুক্ত", whatsapp: "হোয়াটসঅ্যাপ",
-    slot: "ডেলিভারির সময়", slotAsap: "যত দ্রুত সম্ভব", slot1h: "প্রায় ১ ঘণ্টা পর", slot2h: "প্রায় ২ ঘণ্টা পর", slotEvening: "আজ সন্ধ্যায়",
-    privacyText: "আপনার নাম, ফোন ও ঠিকানা শুধু ডেলিভারির কাজে ব্যবহৃত হয় — কখনো বিক্রি নয়। ট্র্যাকিং ও পয়েন্টের জন্য অর্ডারের ইতিহাস সেভ থাকে। প্রশ্ন: hello@mangosunrisefroth.com",
-    termsText: "অর্ডারের পরই তৈরি শুরু হয় — বাতিল করতে ৫ মিনিটের মধ্যে ফোন করুন। ভুল হলে এক ঘণ্টার মধ্যে জানালে নতুন করে বানিয়ে দেব বা টাকা ফেরত।",
+    trackPh: "অর্ডার নম্বর লিখুন (যেমন: ১২)", trackBtn: "অর্ডার অনুসন্ধান করুন", trackNotFound: "দুঃখিত, এই নম্বরে কোনো অর্ডার পাওয়া যায়নি।",
+    stConfirmed: "অর্ডার নিশ্চিত", stBlending: "প্রস্তুত করা হচ্ছে", stOnWay: "ডেলিভারির পথে", stDelivered: "ডেলিভারি সম্পন্ন",
+    addForFree: "আরও", freeHint: "যোগ করলেই পাবেন সম্পূর্ণ ফ্রি ডেলিভারি",
+    payments: "গৃহীত পরিশোধের মাধ্যম", rights: "সর্বস্বত্ব সংরক্ষিত।", privacy: "গোপনীয়তা নীতি", terms: "ব্যবহারের শর্তাবলি",
+    emailLabel: "ইমেইল করুন", sort: "সাজানোর ধরন", sortPopular: "সবচেয়ে জনপ্রিয়", sortPriceLow: "মূল্য: কম থেকে বেশি", sortPriceHigh: "মূল্য: বেশি থেকে কম", sortRating: "সর্বোচ্চ রেটিংপ্রাপ্ত",
+    promo: "প্রোমো কোড", promoPh: "যেমন: MANGO10", apply: "প্রয়োগ করুন", discount: "মূল্যছাড়", promoApplied: "প্রোমো কোড সফলভাবে প্রয়োগ করা হয়েছে।", promoInvalid: "দুঃখিত, এই প্রোমো কোডটি বৈধ নয়।",
+    reorder: "পুনরায় অর্ডার করুন", copyAddress: "ঠিকানা অনুলিপি করুন", copied: "ঠিকানা অনুলিপি করা হয়েছে।", backTop: "পৃষ্ঠার শুরুতে যান",
+    containsMilk: "দুগ্ধজাত উপাদান রয়েছে", dairyFree: "দুগ্ধজাত উপাদানমুক্ত", whatsapp: "হোয়াটসঅ্যাপ",
+    slot: "পছন্দের ডেলিভারির সময়", slotAsap: "যত দ্রুত সম্ভব", slot1h: "প্রায় ১ ঘণ্টা পরে", slot2h: "প্রায় ২ ঘণ্টা পরে", slotEvening: "আজ সন্ধ্যায়",
+    privacyText: "আপনার নাম, মোবাইল নম্বর ও ঠিকানা কেবল অর্ডার প্রক্রিয়াকরণ ও ডেলিভারির উদ্দেশ্যে ব্যবহৃত হয়। আমরা কখনোই আপনার ব্যক্তিগত তথ্য বিক্রি করি না। অর্ডার অনুসন্ধান ও ম্যাংগো ক্লাব পয়েন্টের জন্য আপনার অর্ডারের ইতিহাস সংরক্ষণ করা হয়। যেকোনো প্রশ্নের জন্য যোগাযোগ করুন: hello@mangosunrisefroth.com।",
+    close: "বন্ধ করুন", details: "বিস্তারিত দেখুন", photo: "ছবি", star: "তারকা", stars: "তারকা", reviewCount: "টি মতামত",
+    termsText: "অর্ডার নিশ্চিত হওয়ার পরপরই পানীয় প্রস্তুত করা শুরু হয়। অর্ডার বাতিল করতে অনুগ্রহ করে ৫ মিনিটের মধ্যে ফোন করুন। অর্ডারে কোনো ত্রুটি থাকলে এক ঘণ্টার মধ্যে জানান; আমরা পুনরায় তৈরি করে দেব অথবা অর্থ ফেরতের ব্যবস্থা করব।",
   },
 } as const;
 
@@ -213,18 +215,18 @@ const LOCATIONS = [
 
 const FAQ: Record<Lang, { q: string; a: string }[]> = {
   en: [
-    { q: "How long does delivery take?", a: "30–45 minutes across Dhaka, served chilled. Any delay, we call you." },
-    { q: "How can I pay?", a: "Cash on delivery, bKash, Nagad or card — pick at checkout." },
-    { q: "Can I customise my drink?", a: "Yes — size, sugar (0–100%) and ice, before adding to cart." },
-    { q: "Do you use real mangoes?", a: "Only ripe Alphonso and Himsagar, blended after you order. No syrup." },
-    { q: "Is delivery really free over ৳800?", a: "Yes — over ৳800 the ৳40 fee drops automatically." },
+    { q: "How long will delivery take?", a: "We deliver across Dhaka within 30–45 minutes, served chilled. If there is any delay, we will call to inform you." },
+    { q: "Which payment methods do you accept?", a: "You may pay by cash on delivery, bKash, Nagad, Rocket, Bangla QR or card. Simply select your preferred option at checkout." },
+    { q: "Can I customise my drink?", a: "Yes. Before adding a drink to your cart, you can choose its size, sweetness level (0–100%) and amount of ice." },
+    { q: "Do you use real mangoes?", a: "Yes. We use only ripe Alphonso and Himsagar mangoes, blended after you order, with no artificial syrup." },
+    { q: "Is delivery free on orders of ৳800 or more?", a: "Yes. The standard ৳40 delivery charge is removed automatically when your order reaches ৳800." },
   ],
   bn: [
-    { q: "ডেলিভারি পেতে কতক্ষণ লাগে?", a: "ঢাকাজুড়ে ৩০–৪৫ মিনিটে, ঠান্ডা অবস্থায়। দেরি হলে ফোনে জানাব।" },
-    { q: "পেমেন্ট কীভাবে করব?", a: "ক্যাশ অন ডেলিভারি, বিকাশ, নগদ বা কার্ড — চেকআউটে বেছে নিন।" },
-    { q: "ড্রিংক কি নিজের মতো করে বানানো যায়?", a: "হ্যাঁ — কার্টে যোগের আগে সাইজ, চিনি (০–১০০%) ও বরফ ঠিক করুন।" },
-    { q: "আপনারা কি আসল আম ব্যবহার করেন?", a: "শুধু পাকা আলফোনসো ও হিমসাগর, অর্ডারের পর ব্লেন্ড। সিরাপ নয়।" },
-    { q: "৳৮০০+ অর্ডারে ডেলিভারি সত্যিই ফ্রি?", a: "হ্যাঁ — ৳৮০০+ হলেই ৳৪০ চার্জ নিজে থেকে বাদ।" },
+    { q: "ডেলিভারি পেতে কতক্ষণ সময় লাগবে?", a: "ঢাকার সর্বত্র ৩০–৪৫ মিনিটের মধ্যে ঠান্ডা অবস্থায় ডেলিভারি দেওয়া হয়। কোনো কারণে দেরি হলে ফোনে জানিয়ে দেওয়া হবে।" },
+    { q: "কোন কোন মাধ্যমে মূল্য পরিশোধ করা যাবে?", a: "ডেলিভারির সময় নগদ, বিকাশ, নগদ, রকেট, বাংলা QR অথবা কার্ডে পরিশোধ করা যাবে। চেকআউটের সময় পছন্দের মাধ্যমটি নির্বাচন করুন।" },
+    { q: "পানীয় কি নিজের পছন্দ অনুযায়ী তৈরি করা যায়?", a: "অবশ্যই। কার্টে যোগ করার আগে পরিমাণ, মিষ্টির মাত্রা (০–১০০%) ও বরফের পরিমাণ নির্ধারণ করা যাবে।" },
+    { q: "আপনারা কি প্রকৃত আম ব্যবহার করেন?", a: "হ্যাঁ। শুধু পাকা আলফোনসো ও হিমসাগর আম ব্যবহার করা হয় এবং অর্ডার পাওয়ার পরই ব্লেন্ড করা হয়। কোনো কৃত্রিম সিরাপ ব্যবহার করা হয় না।" },
+    { q: "৳৮০০ বা তার বেশি অর্ডারে কি ডেলিভারি সম্পূর্ণ ফ্রি?", a: "হ্যাঁ। অর্ডারের মূল্য ৳৮০০ বা তার বেশি হলে ৳৪০ ডেলিভারি চার্জ স্বয়ংক্রিয়ভাবে বাদ যাবে।" },
   ],
 };
 
@@ -471,7 +473,7 @@ export function App() {
               <span className="block text-[11px] font-semibold tracking-[0.22em] text-[#7a5c14]">SUNRISE FROTH</span>
             </span>
           </button>
-          <nav className="ml-8 hidden items-center gap-5 text-sm font-bold lg:flex" aria-label="Sections">
+          <nav className="ml-8 hidden items-center gap-5 text-sm font-bold lg:flex" aria-label={lang === "bn" ? "বিভাগসমূহ" : "Page sections"}>
             <button type="button" onClick={() => document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })} className="transition-opacity hover:opacity-60">{t.menuTitle}</button>
             <button type="button" onClick={() => document.getElementById("offers")?.scrollIntoView({ behavior: "smooth" })} className="transition-opacity hover:opacity-60">{t.offers}</button>
             <button type="button" onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })} className="transition-opacity hover:opacity-60">{t.about}</button>
@@ -515,13 +517,13 @@ export function App() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button type="button" onClick={() => document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })} className="rounded-full bg-[#201500] px-7 py-3.5 font-display text-base font-bold text-[#ffc400] shadow-[0_10px_24px_rgba(32,21,0,0.3)] transition-transform active:scale-95">{t.orderNow}</button>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/60 px-4 py-2 text-sm font-bold"><RealIcon kind="timer" className="size-5" /> {t.min15}</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/60 px-4 py-2 text-sm font-bold"><Star className="size-4 fill-[#ff6a00] text-[#ff6a00]" /> 4.9</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/60 px-4 py-2 text-sm font-bold"><Star className="size-4 fill-[#ff6a00] text-[#ff6a00]" /> {lang === "bn" ? bnNum("4.9") : "4.9"}</span>
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-sm will-change-transform" style={{ transform: `translateY(${scrollY * -0.06}px)` }}>
             {hero3dFailed ? (
               <div className="animate-floaty overflow-hidden rounded-t-[999px] rounded-b-[2rem] border-4 border-[#201500] shadow-[0_24px_48px_rgba(32,21,0,0.28)]">
-                <img src={heroImg} alt="Mango Sunrise Froth — tall glass of bright mango smoothie with fresh mango" className="aspect-[4/5] w-full object-cover" />
+                <img src={heroImg} alt={lang === "bn" ? "ম্যাংগো সানরাইজ ফ্রথ — তাজা আমসহ আমের স্মুদির লম্বা গ্লাস" : "Mango Sunrise Froth — a tall glass of mango smoothie with fresh mango"} className="aspect-[4/5] w-full object-cover" />
               </div>
             ) : (
               <div className="relative aspect-[4/5] w-full">
@@ -531,10 +533,10 @@ export function App() {
               </div>
             )}
             <div className="animate-spin-slow absolute -right-4 -top-4 grid size-24 place-items-center rounded-full bg-[#ff6a00] text-center text-white shadow-lg md:-right-8">
-              <div><p className="font-display text-xl font-extrabold leading-none">৳220</p><p className="mt-1 text-[10px] font-bold tracking-widest">{lang === "bn" ? "সিগনেচার" : "SIGNATURE"}</p></div>
+              <div><p className="font-display text-xl font-extrabold leading-none">{money(220)}</p><p className="mt-1 text-[10px] font-bold tracking-widest">{lang === "bn" ? "সিগনেচার" : "SIGNATURE"}</p></div>
             </div>
             <div className="absolute -left-3 bottom-6 rounded-2xl bg-white px-4 py-2.5 shadow-lg md:-left-8">
-              <p className="flex items-center gap-1 text-sm font-extrabold"><Star className="size-4 fill-[#ffc400] text-[#ffc400]" /> 4.9{allReviews.length > 0 ? ` · ${allReviews.length} ${lang === "bn" ? "রিভিউ" : "reviews"}` : ""}</p>
+              <p className="flex items-center gap-1 text-sm font-extrabold"><Star className="size-4 fill-[#ffc400] text-[#ffc400]" /> {lang === "bn" ? bnNum("4.9") : "4.9"}{allReviews.length > 0 ? ` · ${lang === "bn" ? bnNum(allReviews.length) : allReviews.length} ${t.reviewCount}` : ""}</p>
             </div>
           </div>
         </div>
@@ -542,7 +544,7 @@ export function App() {
           <div className="animate-marquee flex w-max gap-0 whitespace-nowrap font-display text-sm font-bold tracking-[0.18em]">
             {[0, 1].map((n) => (
               <span key={n} className="flex gap-8 pr-8">
-                {["FRESH MANGO", "WHIPPED FROTH", "NO ARTIFICIAL SYRUP", "CUSTOMISE YOUR SUGAR", "CHILLED IN 15 MIN", "ম্যাংগো সানরাইজ ফ্রথ"].map((w) => <span key={w} className="flex items-center gap-8">{w}<Sparkles className="size-4" /></span>)}
+                {(lang === "bn" ? ["তাজা আম", "মোলায়েম ফ্রথ", "কৃত্রিম সিরাপমুক্ত", "মিষ্টি আপনার পছন্দে", "১৫ মিনিটে প্রস্তুত"] : ["FRESH MANGO", "WHIPPED FROTH", "NO ARTIFICIAL SYRUP", "SWEETNESS YOUR WAY", "READY IN 15 MINUTES"]).map((w) => <span key={w} className="flex items-center gap-8">{w}<Sparkles className="size-4" /></span>)}
               </span>
             ))}
           </div>
@@ -566,7 +568,7 @@ export function App() {
             <label className="flex items-center gap-2 rounded-full border-2 border-[#201500]/15 bg-white px-4 py-1 shadow-sm focus-within:border-[#ff6a00]">
               <Search className="size-5 shrink-0 text-[#ff6a00]" />
               <input aria-label={t.searchPh} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.searchPh} className="w-full bg-transparent py-2 font-medium outline-none placeholder:text-[var(--dim)]" />
-              {query && <button type="button" aria-label="Clear search" onClick={() => setQuery("")}><X className="size-5" /></button>}
+              {query && <button type="button" aria-label={lang === "bn" ? "অনুসন্ধান মুছুন" : "Clear search"} onClick={() => setQuery("")}><X className="size-5" /></button>}
             </label>
             <div className="mt-3 flex flex-wrap gap-2">
               {categories.map((c) => (
@@ -764,8 +766,8 @@ export function App() {
                 <Reveal key={o.id} delay={(i % 2) * 90}>
                 <div id={`order-${o.id}`} className={`h-full scroll-mt-32 rounded-[1.6rem] bg-white p-5 ring-1 ring-[#201500]/5 ${highlightOrder === o.id ? "ring-4 ring-[#ff6a00]" : ""}`}>
                   <div className="flex items-center justify-between">
-                    <p className="font-display text-lg font-extrabold">{t.orderNo} #{o.id}</p>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#e7f6ec] px-3 py-1 text-xs font-bold text-[#175c2e]"><Check className="size-3.5" /> {o.status}</span>
+                    <p className="font-display text-lg font-extrabold">{t.orderNo} #{lang === "bn" ? bnNum(o.id) : o.id}</p>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#e7f6ec] px-3 py-1 text-xs font-bold text-[#175c2e]"><Check className="size-3.5" /> {statusSteps[statusIndex(o.status)]}</span>
                   </div>
                   <p className="mt-1 text-sm font-medium text-[var(--dim)]">{new Date(o.created_at).toLocaleString(lang === "bn" ? "bn-BD" : "en-US")}</p>
                   <ul className="mt-3 space-y-1.5 text-sm font-medium">
@@ -774,10 +776,10 @@ export function App() {
                       const itemName = prod ? (lang === "bn" ? prod.nameBn : prod.nameEn) : item.name;
                       const sizeLabel = SIZES.find((s) => s.id === item.size);
                       const iceLabel = ICES.find((x) => x.id === item.ice);
-                      return <li key={idx} className="flex justify-between gap-3"><span>{item.qty} × {itemName} ({sizeLabel ? (lang === "bn" ? sizeLabel.bn : sizeLabel.en) : item.size} · {item.sugar} · {iceLabel ? (lang === "bn" ? iceLabel.bn : iceLabel.en) : item.ice})</span><span className="font-bold">{money(item.unitPrice * item.qty)}</span></li>;
+                      return <li key={idx} className="flex justify-between gap-3"><span>{lang === "bn" ? bnNum(item.qty) : item.qty} × {itemName} ({sizeLabel ? (lang === "bn" ? sizeLabel.bn : sizeLabel.en) : item.size} · {item.sugar} · {iceLabel ? (lang === "bn" ? iceLabel.bn : iceLabel.en) : item.ice})</span><span className="font-bold">{money(item.unitPrice * item.qty)}</span></li>;
                     })}
                   </ul>
-                  <div className="mt-4" aria-label={`${t.orderNo} #${o.id} — ${o.status}`}>
+                  <div className="mt-4" aria-label={`${t.orderNo} #${lang === "bn" ? bnNum(o.id) : o.id} — ${statusSteps[statusIndex(o.status)]}`}>
                     <div className="flex items-center">
                       {statusSteps.map((label, si) => (
                         <div key={label} className={`flex items-center ${si < statusSteps.length - 1 ? "flex-1" : ""}`}>
@@ -806,13 +808,13 @@ export function App() {
         <div className="mx-auto grid max-w-6xl gap-5 px-4 sm:grid-cols-2 md:grid-cols-[1.3fr_0.7fr_1fr]">
           <div>
             <button type="button" aria-label={t.home} onClick={goHome} className="font-display rounded-lg text-left text-lg font-extrabold tracking-tight text-[#ffc400] transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffc400] active:scale-95">MANGO SUNRISE FROTH</button>
-            <p className="mt-1 max-w-xs text-[13px] font-medium leading-snug text-[#fff6d9]/70">{lang === "bn" ? "ঢাকায় প্রতিদিন তাজা আম। সকাল ৯টা – রাত ১১টা।" : "Fresh mango, blended daily in Dhaka. 9 AM – 11 PM."}</p>
+            <p className="mt-1 max-w-xs text-[13px] font-medium leading-snug text-[#fff6d9]/70">{lang === "bn" ? "ঢাকায় প্রতিদিন তাজা আম ব্লেন্ড করা হয়। সকাল ৯:০০টা – রাত ১১:০০টা।" : "Fresh mango, blended daily in Dhaka. Open 9:00 AM – 11:00 PM."}</p>
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5" aria-label={t.payments}>
               <PaymentLogos compact />
               <span className="inline-flex h-7 items-center rounded-md bg-[#16a34a] px-2 text-[11px] font-extrabold text-white">৳ {t.cash}</span>
             </div>
           </div>
-          <nav aria-label="Footer" className="flex flex-col items-start gap-1 text-[13px] font-bold">
+          <nav aria-label={lang === "bn" ? "নিচের অংশের লিংক" : "Footer links"} className="flex flex-col items-start gap-1 text-[13px] font-bold">
             <button type="button" onClick={() => document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })} className="transition-opacity hover:opacity-60">{t.menuTitle}</button>
             <button type="button" onClick={() => document.getElementById("offers")?.scrollIntoView({ behavior: "smooth" })} className="transition-opacity hover:opacity-60">{t.offers}</button>
             <button type="button" onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })} className="transition-opacity hover:opacity-60">{t.about}</button>
@@ -842,7 +844,7 @@ export function App() {
           <div className="sheet-up max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-[2rem] bg-[var(--bg)] p-6 pb-safe">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-2xl font-extrabold">{legalView === "privacy" ? t.privacy : t.terms}</h3>
-              <button type="button" aria-label="Close" onClick={() => setLegalView(null)} className="grid size-11 place-items-center rounded-full bg-white shadow"><X className="size-5" /></button>
+              <button type="button" aria-label={t.close} onClick={() => setLegalView(null)} className="grid size-11 place-items-center rounded-full bg-white shadow"><X className="size-5" /></button>
             </div>
             <p className={`mt-3 font-medium text-[var(--dim)] ${lang === "bn" ? "font-bn-serif" : ""}`}>{legalView === "privacy" ? t.privacyText : t.termsText}</p>
           </div>
@@ -892,7 +894,7 @@ export function App() {
 
       {checkoutOpen && (
         <CheckoutSheet
-          t={t} grandTotal={grandTotal} cart={cart} deliveryFee={deliveryFee} discount={discount}
+          t={t} lang={lang} grandTotal={grandTotal} cart={cart} deliveryFee={deliveryFee} discount={discount}
           onClose={() => setCheckoutOpen(false)}
           onDone={(id) => { setCheckoutOpen(false); setCart([]); setPromo(null); setDoneOrderId(id); }}
         />
@@ -904,7 +906,7 @@ export function App() {
             <span className="pop mx-auto grid size-20 place-items-center rounded-full bg-[#ffc400] ring-4 ring-[#201500]"><Check className="size-10" /></span>
             <h3 className="font-display mt-5 text-3xl font-extrabold">{t.orderDone}</h3>
             <p className="mt-2 font-medium text-[var(--dim)]">{t.orderDoneSub}</p>
-            <p className="mt-3 inline-block rounded-full bg-[#fff6d9] px-4 py-1.5 font-display font-extrabold">{t.orderNo} #{doneOrderId}</p>
+            <p className="mt-3 inline-block rounded-full bg-[#fff6d9] px-4 py-1.5 font-display font-extrabold">{t.orderNo} #{lang === "bn" ? bnNum(doneOrderId) : doneOrderId}</p>
             <button type="button" onClick={() => setDoneOrderId(null)} className="mt-6 w-full rounded-full bg-[#201500] py-3.5 font-display font-bold text-[#ffc400]">{t.continueShopping}</button>
           </div>
         </div>
@@ -923,10 +925,10 @@ function ProductCard({ product: p, lang, t, rating: r, isFav, onSelect, onToggle
       ref={tilt.ref} onPointerMove={tilt.onMove} onPointerLeave={tilt.onLeave}
       className="group h-full overflow-hidden rounded-[1.6rem] bg-white shadow-[0_8px_28px_rgba(32,21,0,0.08)] ring-1 ring-[#201500]/5 transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d]"
     >
-      <button type="button" onClick={onSelect} className="relative block w-full text-left" aria-label={`${lang === "bn" ? p.nameBn : p.nameEn} — details`}>
+      <button type="button" onClick={onSelect} className="relative block w-full text-left" aria-label={`${lang === "bn" ? p.nameBn : p.nameEn} — ${t.details}`}>
         <img src={p.img} alt={p.nameEn} loading="lazy" className="aspect-[5/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         {(p.tagEn) && <span className="absolute left-3 top-3 rounded-full bg-[#201500] px-3 py-1 text-xs font-bold text-[#ffc400]">{lang === "bn" ? p.tagBn : p.tagEn}</span>}
-        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-extrabold"><Star className="size-3.5 fill-[#ffc400] text-[#ffc400]" /> {r.rating}{r.count > 0 ? ` (${r.count})` : ""}</span>
+        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-extrabold"><Star className="size-3.5 fill-[#ffc400] text-[#ffc400]" /> {lang === "bn" ? bnNum(r.rating) : r.rating}{r.count > 0 ? ` (${lang === "bn" ? bnNum(r.count) : r.count})` : ""}</span>
       </button>
       <button type="button" aria-label={`${t.favorites}: ${p.nameEn}`} onClick={onToggleFav} className={`relative float-right -mt-12 mr-3 grid size-11 place-items-center rounded-full shadow-md transition-transform active:scale-90 ${isFav ? "bg-[#e11d48] text-white" : "bg-white"}`}>
         <Heart className={`size-5 ${isFav ? "fill-current" : "fill-[#e11d48] text-[#e11d48]"}`} />
@@ -935,7 +937,7 @@ function ProductCard({ product: p, lang, t, rating: r, isFav, onSelect, onToggle
         <h3 className="font-display text-xl font-bold leading-tight">{lang === "bn" ? p.nameBn : p.nameEn}</h3>
         <p className="mt-1 line-clamp-2 text-sm font-medium text-[var(--dim)]">{lang === "bn" ? p.descBn : p.descEn}</p>
         <div className="mt-3 flex items-center justify-between">
-          <p className="font-display text-2xl font-extrabold">{money(p.price)} <span className="text-xs font-semibold text-[var(--dim)]">· {p.kcal} {t.kcal}</span></p>
+          <p className="font-display text-2xl font-extrabold">{money(p.price)} <span className="text-xs font-semibold text-[var(--dim)]">· {lang === "bn" ? bnNum(p.kcal) : p.kcal} {t.kcal}</span></p>
           <button type="button" aria-label={`${t.addToCart}: ${p.nameEn}`} onClick={(e) => onQuickAdd(e.currentTarget.closest("article") ?? e.currentTarget)} className="inline-flex items-center gap-1 rounded-full bg-[#ffc400] px-4 py-2.5 font-display text-sm font-extrabold text-[#201500] ring-2 ring-[#201500] transition-transform active:scale-95"><Plus className="size-4" /> {t.add}</button>
         </div>
       </div>
@@ -943,11 +945,11 @@ function ProductCard({ product: p, lang, t, rating: r, isFav, onSelect, onToggle
   );
 }
 
-function Stars({ value, onPick }: { value: number; onPick?: (n: number) => void }) {
+function Stars({ value, onPick, lang, t }: { value: number; onPick?: (n: number) => void; lang: Lang; t: Dict }) {
   return (
     <div className="flex gap-1">
       {[1, 2, 3, 4, 5].map((s) => (
-        <button key={s} type="button" disabled={!onPick} aria-label={`${s} star${s > 1 ? "s" : ""}`} onClick={() => onPick?.(s)} className={onPick ? "transition-transform active:scale-125" : ""}>
+        <button key={s} type="button" disabled={!onPick} aria-label={`${lang === "bn" ? bnNum(s) : s} ${s > 1 ? t.stars : t.star}`} onClick={() => onPick?.(s)} className={onPick ? "transition-transform active:scale-125" : ""}>
           <Star className={`size-6 ${s <= value ? "fill-[#ffc400] text-[#b98a00]" : "text-[#ddd3a8]"}`} />
         </button>
       ))}
@@ -974,7 +976,7 @@ function ProductSheet({ product, lang, t, reviews, isFav, onToggleFav, onClose, 
   const reviewMutation = useMutation({
     mutationFn: () => api.addReview({ productId: product.id, author: author.trim(), rating, text: text.trim() }),
     onSuccess: () => { setAuthor(""); setText(""); setRating(5); setFormError(""); onReviewPosted(); },
-    onError: () => setFormError(lang === "bn" ? "রিভিউ সেভ হয়নি, আবার চেষ্টা করুন।" : "Review couldn't be saved. Try again."),
+    onError: () => setFormError(lang === "bn" ? "দুঃখিত, মতামতটি সংরক্ষণ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।" : "Sorry, your review could not be saved. Please try again."),
     onSettled: () => queryClient.invalidateQueries({ queryKey: ["shop"] }),
   });
   const unitPrice = product.price + size.delta;
@@ -987,12 +989,12 @@ function ProductSheet({ product, lang, t, reviews, isFav, onToggleFav, onClose, 
           <img src={gallery[imgIdx]} alt={product.nameEn} className="h-72 w-full object-cover sm:h-96" />
           <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2 rounded-full bg-black/35 p-1.5 backdrop-blur">
             {gallery.map((g, i) => (
-              <button key={g} type="button" aria-label={`Photo ${i + 1}`} onClick={() => setImgIdx(i)} className={`overflow-hidden rounded-full ring-2 transition-all ${i === imgIdx ? "ring-[#ffc400] scale-110" : "ring-white/60 opacity-80"}`}>
+              <button key={g} type="button" aria-label={`${t.photo} ${lang === "bn" ? bnNum(i + 1) : i + 1}`} onClick={() => setImgIdx(i)} className={`overflow-hidden rounded-full ring-2 transition-all ${i === imgIdx ? "ring-[#ffc400] scale-110" : "ring-white/60 opacity-80"}`}>
                 <img src={g} alt="" className="size-11 object-cover" />
               </button>
             ))}
           </div>
-          <button type="button" aria-label="Close" onClick={onClose} className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-white shadow-md"><X className="size-5" /></button>
+          <button type="button" aria-label={t.close} onClick={onClose} className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-white shadow-md"><X className="size-5" /></button>
           <button type="button" aria-label={t.favorites} aria-pressed={isFav} onClick={onToggleFav} className={`absolute right-[4.5rem] top-4 grid size-11 place-items-center rounded-full shadow-md ${isFav ? "bg-[#e11d48] text-white" : "bg-white"}`}><Heart className={`size-5 ${isFav ? "fill-current" : "fill-[#e11d48] text-[#e11d48]"}`} /></button>
         </div>
         <div className="px-5 pb-6 pt-4">
@@ -1002,7 +1004,7 @@ function ProductSheet({ product, lang, t, reviews, isFav, onToggleFav, onClose, 
           </div>
           <p className="mt-1.5 font-medium text-[var(--dim)]">{lang === "bn" ? product.descBn : product.descEn}</p>
           <p className="mt-2.5 flex flex-wrap gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-extrabold ring-1 ring-[#201500]/10"><Sparkles className="size-3.5 text-[#f59e0b]" /> {product.kcal} {t.kcal}</span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-extrabold ring-1 ring-[#201500]/10"><Sparkles className="size-3.5 text-[#f59e0b]" /> {lang === "bn" ? bnNum(product.kcal) : product.kcal} {t.kcal}</span>
             {product.dairy
               ? <span className="inline-flex items-center gap-1 rounded-full bg-[#eff6ff] px-3 py-1 text-xs font-extrabold text-[#1d4ed8]"><Milk className="size-3.5" /> {t.containsMilk}</span>
               : <span className="inline-flex items-center gap-1 rounded-full bg-[#e7f6ec] px-3 py-1 text-xs font-extrabold text-[#15803d]"><Leaf className="size-3.5 fill-[#bbf7d0]" /> {t.dairyFree}</span>}
@@ -1013,7 +1015,7 @@ function ProductSheet({ product, lang, t, reviews, isFav, onToggleFav, onClose, 
             <div className="mt-2 grid grid-cols-2 gap-2">
               {SIZES.map((s) => (
                 <button key={s.id} type="button" onClick={() => setSize(s)} className={`rounded-2xl px-4 py-3 text-left font-bold ring-2 transition-all active:scale-[0.98] ${size.id === s.id ? "bg-[#201500] text-[#ffc400] ring-[#201500]" : "bg-white ring-[#201500]/10"}`}>
-                  {lang === "bn" ? s.bn : s.en} <span className="block text-xs font-semibold opacity-70">{s.ml}{s.delta > 0 ? ` · +${money(s.delta)}` : ""}</span>
+                  {lang === "bn" ? s.bn : s.en} <span className="block text-xs font-semibold opacity-70">{lang === "bn" ? bnNum(s.ml).replace("ml", " মিলি") : s.ml}{s.delta > 0 ? ` · +${money(s.delta)}` : ""}</span>
                 </button>
               ))}
             </div>
@@ -1023,7 +1025,7 @@ function ProductSheet({ product, lang, t, reviews, isFav, onToggleFav, onClose, 
             <legend className="flex items-center gap-2 font-display text-base font-extrabold"><Droplets className="size-5 fill-[#bae6fd] text-[#0284c7]" /> {t.sugar}</legend>
             <div className="mt-2 flex flex-wrap gap-2">
               {SUGARS.map((s) => (
-                <button key={s} type="button" onClick={() => setSugar(s)} className={`rounded-full px-4 py-2.5 font-bold ring-2 transition-all active:scale-95 ${sugar === s ? "bg-[#ffc400] ring-[#201500]" : "bg-white ring-[#201500]/10"}`}>{s}</button>
+                <button key={s} type="button" onClick={() => setSugar(s)} className={`rounded-full px-4 py-2.5 font-bold ring-2 transition-all active:scale-95 ${sugar === s ? "bg-[#ffc400] ring-[#201500]" : "bg-white ring-[#201500]/10"}`}>{lang === "bn" ? bnNum(s) : s}</button>
               ))}
             </div>
           </fieldset>
@@ -1039,9 +1041,9 @@ function ProductSheet({ product, lang, t, reviews, isFav, onToggleFav, onClose, 
 
           <div className="mt-6 flex items-center gap-3">
             <div className="flex items-center gap-1 rounded-full bg-white p-1 ring-2 ring-[#201500]/10">
-              <button type="button" aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid size-10 place-items-center rounded-full hover:bg-[#fff6d9]"><Minus className="size-5" /></button>
+              <button type="button" aria-label={lang === "bn" ? "সংখ্যা কমান" : "Decrease quantity"} onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid size-10 place-items-center rounded-full hover:bg-[#fff6d9]"><Minus className="size-5" /></button>
               <span className="w-8 text-center font-display text-lg font-extrabold" aria-label={t.qty}>{qty}</span>
-              <button type="button" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(20, q + 1))} className="grid size-10 place-items-center rounded-full hover:bg-[#fff6d9]"><Plus className="size-5" /></button>
+              <button type="button" aria-label={lang === "bn" ? "সংখ্যা বাড়ান" : "Increase quantity"} onClick={() => setQty((q) => Math.min(20, q + 1))} className="grid size-10 place-items-center rounded-full hover:bg-[#fff6d9]"><Plus className="size-5" /></button>
             </div>
             <button type="button" onClick={(e) => onAdd({ key: `${product.id}-${size.id}-${sugar}-${ice.id}-${Date.now()}`, productId: product.id, name: product.nameEn, size: size.id, sugar, ice: ice.id, qty, unitPrice }, e.currentTarget)} className="flex-1 rounded-full bg-[#ff6a00] py-3.5 font-display text-base font-extrabold text-white shadow-lg transition-transform active:scale-[0.98]">
               {t.addToCart} · {money(unitPrice * qty)}
@@ -1049,20 +1051,20 @@ function ProductSheet({ product, lang, t, reviews, isFav, onToggleFav, onClose, 
           </div>
 
           <div className="mt-8 border-t-2 border-dashed border-[#201500]/15 pt-5">
-            <h4 className="font-display text-xl font-extrabold">{t.reviews} ({reviews.length})</h4>
+            <h4 className="font-display text-xl font-extrabold">{t.reviews} ({lang === "bn" ? bnNum(reviews.length) : reviews.length})</h4>
             {reviews.length === 0 ? <p className="mt-2 font-medium text-[var(--dim)]">{t.noReviews}</p> : (
               <ul className="mt-3 space-y-3">
                 {reviews.map((r) => (
                   <li key={r.id} className="rounded-2xl bg-white p-4 ring-1 ring-[#201500]/5">
-                    <div className="flex items-center justify-between"><span className="font-bold">{r.author}</span><Stars value={r.rating} /></div>
+                    <div className="flex items-center justify-between"><span className="font-bold">{r.author}</span><Stars value={r.rating} lang={lang} t={t} /></div>
                     <p className="mt-1 font-medium">{r.text}</p>
                     <p className="mt-1 text-xs font-semibold text-[var(--dim)]">{new Date(r.created_at).toLocaleDateString(lang === "bn" ? "bn-BD" : "en-US")}</p>
                   </li>
                 ))}
               </ul>
             )}
-            <form className="mt-4 space-y-3" onSubmit={(e) => { e.preventDefault(); if (!author.trim() || text.trim().length < 2) { setFormError(lang === "bn" ? "নাম আর রিভিউ লিখুন।" : "Please add your name and a short review."); return; } reviewMutation.mutate(); }}>
-              <Stars value={rating} onPick={setRating} />
+            <form className="mt-4 space-y-3" onSubmit={(e) => { e.preventDefault(); if (!author.trim() || text.trim().length < 2) { setFormError(lang === "bn" ? "অনুগ্রহ করে আপনার নাম ও সংক্ষিপ্ত মতামত লিখুন।" : "Please enter your name and a brief review."); return; } reviewMutation.mutate(); }}>
+              <Stars value={rating} onPick={setRating} lang={lang} t={t} />
               <input {...FIELDS.addReview.author} aria-label={t.yourName} value={author} onChange={(e) => setAuthor(e.target.value)} placeholder={t.yourName} className="w-full rounded-2xl bg-white px-4 py-3 font-medium ring-2 ring-[#201500]/10 outline-none focus:ring-[#ff6a00]" />
               <textarea {...FIELDS.addReview.text} aria-label={t.yourReview} value={text} onChange={(e) => setText(e.target.value)} placeholder={t.yourReview} rows={3} className="w-full rounded-2xl bg-white px-4 py-3 font-medium ring-2 ring-[#201500]/10 outline-none focus:ring-[#ff6a00]" />
               {formError && <p role="alert" className="text-sm font-bold text-red-700">{formError}</p>}
@@ -1088,7 +1090,7 @@ function CartDrawer({ cart, t, lang, subtotal, deliveryFee, grandTotal, promo, d
       <div className="sheet-up max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] bg-[var(--bg)] p-5 pb-safe sm:rounded-[2rem]">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-2xl font-extrabold">{t.cart}</h3>
-          <button type="button" aria-label="Close" onClick={onClose} className="grid size-11 place-items-center rounded-full bg-white shadow"><X className="size-5" /></button>
+          <button type="button" aria-label={t.close} onClick={onClose} className="grid size-11 place-items-center rounded-full bg-white shadow"><X className="size-5" /></button>
         </div>
         {cart.length === 0 ? <p className="py-10 text-center font-medium text-[var(--dim)]">{t.cartEmpty}</p> : (
           <>
@@ -1103,17 +1105,17 @@ function CartDrawer({ cart, t, lang, subtotal, deliveryFee, grandTotal, promo, d
                     {prod && <img src={prod.img} alt="" className="size-16 shrink-0 rounded-xl object-cover" />}
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-display font-bold">{itemName}</p>
-                      <p className="text-xs font-semibold text-[var(--dim)]">{sizeLabel ? (lang === "bn" ? sizeLabel.bn : sizeLabel.en) : i.size} · {t.sugar} {i.sugar} · {t.ice} {iceLabel ? (lang === "bn" ? iceLabel.bn : iceLabel.en) : i.ice}</p>
+                      <p className="text-xs font-semibold text-[var(--dim)]">{sizeLabel ? (lang === "bn" ? sizeLabel.bn : sizeLabel.en) : i.size} · {t.sugar} {lang === "bn" ? bnNum(i.sugar) : i.sugar} · {t.ice} {iceLabel ? (lang === "bn" ? iceLabel.bn : iceLabel.en) : i.ice}</p>
                       <div className="mt-1.5 flex items-center justify-between">
                         <div className="flex items-center gap-1">
-                          <button type="button" aria-label="Decrease quantity" onClick={() => onQty(i.key, -1)} className="grid size-8 place-items-center rounded-full bg-[#fff6d9]"><Minus className="size-4" /></button>
+                          <button type="button" aria-label={lang === "bn" ? "সংখ্যা কমান" : "Decrease quantity"} onClick={() => onQty(i.key, -1)} className="grid size-8 place-items-center rounded-full bg-[#fff6d9]"><Minus className="size-4" /></button>
                           <span className="w-6 text-center font-extrabold">{i.qty}</span>
-                          <button type="button" aria-label="Increase quantity" onClick={() => onQty(i.key, 1)} className="grid size-8 place-items-center rounded-full bg-[#fff6d9]"><Plus className="size-4" /></button>
+                          <button type="button" aria-label={lang === "bn" ? "সংখ্যা বাড়ান" : "Increase quantity"} onClick={() => onQty(i.key, 1)} className="grid size-8 place-items-center rounded-full bg-[#fff6d9]"><Plus className="size-4" /></button>
                         </div>
                         <span className="font-display font-extrabold">{money(i.unitPrice * i.qty)}</span>
                       </div>
                     </div>
-                    <button type="button" aria-label={`Remove ${i.name}`} onClick={() => onRemove(i.key)} className="self-start text-red-600"><Trash2 className="size-5" /></button>
+                    <button type="button" aria-label={`${lang === "bn" ? "সরিয়ে ফেলুন" : "Remove"}: ${itemName}`} onClick={() => onRemove(i.key)} className="self-start text-red-600"><Trash2 className="size-5" /></button>
                   </li>
                 );
               })}
@@ -1155,8 +1157,8 @@ function CartDrawer({ cart, t, lang, subtotal, deliveryFee, grandTotal, promo, d
   );
 }
 
-function CheckoutSheet({ t, grandTotal, cart, deliveryFee, discount, onClose, onDone }: {
-  t: Dict; grandTotal: number; cart: CartItem[]; deliveryFee: number; discount: number;
+function CheckoutSheet({ t, lang, grandTotal, cart, deliveryFee, discount, onClose, onDone }: {
+  t: Dict; lang: Lang; grandTotal: number; cart: CartItem[]; deliveryFee: number; discount: number;
   onClose: () => void; onDone: (id: number) => void;
 }) {
   const [name, setName] = useState("");
@@ -1196,9 +1198,9 @@ function CheckoutSheet({ t, grandTotal, cart, deliveryFee, discount, onClose, on
       <div className="sheet-up max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] bg-[var(--bg)] p-5 pb-safe sm:rounded-[2rem]">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-2xl font-extrabold">{t.checkout}</h3>
-          <button type="button" aria-label="Close" onClick={onClose} className="grid size-11 place-items-center rounded-full bg-white shadow"><X className="size-5" /></button>
+          <button type="button" aria-label={t.close} onClick={onClose} className="grid size-11 place-items-center rounded-full bg-white shadow"><X className="size-5" /></button>
         </div>
-        <form className="mt-4 space-y-3" onSubmit={(e) => { e.preventDefault(); if (!name.trim() || phone.trim().length < 5 || address.trim().length < 5) { setError(t.fillAll); return; } setError(""); orderMutation.mutate(); }}>
+        <form lang={lang} className="mt-4 space-y-3" onSubmit={(e) => { e.preventDefault(); if (!name.trim() || phone.trim().length < 5 || address.trim().length < 5) { setError(t.fillAll); return; } setError(""); orderMutation.mutate(); }}>
           <div><label htmlFor="co-name" className="mb-1 block text-sm font-bold">{t.name}</label><input id="co-name" {...FIELDS.createOrder.customerName} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={inputCls} /></div>
           <div><label htmlFor="co-phone" className="mb-1 block text-sm font-bold">{t.phone}</label><input id="co-phone" {...FIELDS.createOrder.phone} value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" placeholder="01XXXXXXXXX" className={inputCls} /></div>
           <div><label htmlFor="co-address" className="mb-1 block text-sm font-bold">{t.address}</label><textarea id="co-address" {...FIELDS.createOrder.address} value={address} onChange={(e) => setAddress(e.target.value)} rows={2} className={inputCls} /></div>
