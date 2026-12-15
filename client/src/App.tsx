@@ -166,7 +166,7 @@ const T = {
     addForFree: "Add", freeHint: "more to enjoy free delivery",
     payments: "Accepted payment methods", rights: "All rights reserved.", privacy: "Privacy policy", terms: "Terms of service",
     emailLabel: "Email us", sort: "Sort by", sortPopular: "Most popular", sortPriceLow: "Price: low to high", sortPriceHigh: "Price: high to low", sortRating: "Highest rated",
-    promo: "Promo code", promoPh: "e.g. MANGO10", apply: "Apply", discount: "Discount", promoApplied: "Promo code applied successfully.", promoInvalid: "This promo code is not valid.",
+    summary: "Order summary", freeUnlocked: "You have unlocked free delivery", checkoutSub: "Almost there — confirm your details to place the order.", detailsTitle: "Delivery details", secureNote: "Your details are used only to deliver this order.", promo: "Promo code", promoPh: "e.g. MANGO10", apply: "Apply", discount: "Discount", promoApplied: "Promo code applied successfully.", promoInvalid: "This promo code is not valid.",
     reorder: "Order again", copyAddress: "Copy address", copied: "Address copied to clipboard.", backTop: "Back to top",
     containsMilk: "Contains dairy", dairyFree: "Dairy-free", whatsapp: "WhatsApp",
     slot: "Preferred delivery time", slotAsap: "As soon as possible", slot1h: "In approximately 1 hour", slot2h: "In approximately 2 hours", slotEvening: "This evening",
@@ -212,7 +212,7 @@ const T = {
     addForFree: "আরও", freeHint: "যোগ করলেই পাবেন সম্পূর্ণ ফ্রি ডেলিভারি",
     payments: "গৃহীত পরিশোধের মাধ্যম", rights: "সর্বস্বত্ব সংরক্ষিত।", privacy: "গোপনীয়তা নীতি", terms: "ব্যবহারের শর্তাবলি",
     emailLabel: "ইমেইল করুন", sort: "সাজানোর ধরন", sortPopular: "সবচেয়ে জনপ্রিয়", sortPriceLow: "মূল্য: কম থেকে বেশি", sortPriceHigh: "মূল্য: বেশি থেকে কম", sortRating: "সর্বোচ্চ রেটিংপ্রাপ্ত",
-    promo: "প্রোমো কোড", promoPh: "যেমন: MANGO10", apply: "প্রয়োগ করুন", discount: "মূল্যছাড়", promoApplied: "প্রোমো কোড সফলভাবে প্রয়োগ করা হয়েছে।", promoInvalid: "দুঃখিত, এই প্রোমো কোডটি বৈধ নয়।",
+    summary: "অর্ডারের সারসংক্ষেপ", freeUnlocked: "আপনার জন্য ডেলিভারি সম্পূর্ণ ফ্রি", checkoutSub: "আর মাত্র এক ধাপ — তথ্য নিশ্চিত করে অর্ডার সম্পন্ন করুন।", detailsTitle: "ডেলিভারির তথ্য", secureNote: "আপনার তথ্য কেবল এই অর্ডারের ডেলিভারির জন্যই ব্যবহৃত হবে।", promo: "প্রোমো কোড", promoPh: "যেমন: MANGO10", apply: "প্রয়োগ করুন", discount: "মূল্যছাড়", promoApplied: "প্রোমো কোড সফলভাবে প্রয়োগ করা হয়েছে।", promoInvalid: "দুঃখিত, এই প্রোমো কোডটি বৈধ নয়।",
     reorder: "পুনরায় অর্ডার করুন", copyAddress: "ঠিকানা অনুলিপি করুন", copied: "ঠিকানা অনুলিপি করা হয়েছে।", backTop: "পৃষ্ঠার শুরুতে যান",
     containsMilk: "দুগ্ধজাত উপাদান রয়েছে", dairyFree: "দুগ্ধজাত উপাদানমুক্ত", whatsapp: "হোয়াটসঅ্যাপ",
     slot: "পছন্দের ডেলিভারির সময়", slotAsap: "যত দ্রুত সম্ভব", slot1h: "প্রায় ১ ঘণ্টা পরে", slot2h: "প্রায় ২ ঘণ্টা পরে", slotEvening: "আজ সন্ধ্যায়",
@@ -1112,71 +1112,97 @@ function CartDrawer({ cart, t, lang, subtotal, deliveryFee, grandTotal, promo, d
 }) {
   const [promoInput, setPromoInput] = useState("");
   const [promoMsg, setPromoMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const count = cart.reduce((n, i) => n + i.qty, 0);
+  const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_OVER) * 100));
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#201500]/60 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-label={t.cart}>
-      <div className="sheet-up max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] bg-[var(--bg)] p-5 pb-safe sm:rounded-[2rem]">
-        <div className="flex items-center justify-between">
-          <h3 className="font-display text-2xl font-extrabold">{t.cart}</h3>
-          <button type="button" aria-label={t.close} onClick={onClose} className="grid size-11 place-items-center rounded-full bg-white shadow"><X className="size-5" /></button>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#201500]/65 backdrop-blur-md sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={t.cart} onClick={onClose}>
+      <div className="sheet-up cart-sheet max-h-[94dvh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] p-5 pb-safe shadow-2xl sm:rounded-[2rem] sm:p-6" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h3 className="font-display text-[1.7rem] font-extrabold leading-tight">{t.cart}</h3>
+            {count > 0 && <p className="mt-0.5 text-sm font-semibold text-[var(--dim)]">{lang === "bn" ? bnNum(count) : count} {t.items} · {money(subtotal)}</p>}
+          </div>
+          <button type="button" aria-label={t.close} onClick={onClose} className="cart-close grid size-11 shrink-0 place-items-center rounded-full"><X className="size-5" /></button>
         </div>
-        {cart.length === 0 ? <p className="py-10 text-center font-medium text-[var(--dim)]">{t.cartEmpty}</p> : (
+        {cart.length === 0 ? (
+          <div className="py-12 text-center">
+            <span className="mx-auto grid size-20 place-items-center rounded-full bg-[#fff0b8] text-[#b45309] shadow-inner"><ShoppingBag className="size-9" /></span>
+            <p className="mx-auto mt-4 max-w-xs font-semibold text-[var(--dim)]">{t.cartEmpty}</p>
+            <button type="button" onClick={onClose} className="cart-cta mx-auto mt-5 rounded-full px-6 py-3 font-display font-extrabold text-white">{t.continueShopping}</button>
+          </div>
+        ) : (
           <>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-5 space-y-3">
               {cart.map((i) => {
                 const prod = PRODUCTS.find((p) => p.id === i.productId);
                 const itemName = prod ? (lang === "bn" ? prod.nameBn : prod.nameEn) : i.name;
                 const sizeLabel = SIZES.find((s) => s.id === i.size);
                 const iceLabel = ICES.find((x) => x.id === i.ice);
                 return (
-                  <li key={i.key} className="flex gap-3 rounded-2xl bg-white p-3 ring-1 ring-[#201500]/5">
-                    {prod && <img src={prod.img} alt="" className="size-16 shrink-0 rounded-xl object-cover" />}
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-display font-bold">{itemName}</p>
-                      <p className="text-xs font-semibold text-[var(--dim)]">{sizeLabel ? (lang === "bn" ? sizeLabel.bn : sizeLabel.en) : i.size} · {t.sugar} {lang === "bn" ? bnNum(i.sugar) : i.sugar} · {t.ice} {iceLabel ? (lang === "bn" ? iceLabel.bn : iceLabel.en) : i.ice}</p>
-                      <div className="mt-1.5 flex items-center justify-between">
-                        <div className="flex items-center gap-1">
-                          <button type="button" aria-label={lang === "bn" ? "সংখ্যা কমান" : "Decrease quantity"} onClick={() => onQty(i.key, -1)} className="grid size-8 place-items-center rounded-full bg-[#fff6d9]"><Minus className="size-4" /></button>
-                          <span className="w-6 text-center font-extrabold">{i.qty}</span>
-                          <button type="button" aria-label={lang === "bn" ? "সংখ্যা বাড়ান" : "Increase quantity"} onClick={() => onQty(i.key, 1)} className="grid size-8 place-items-center rounded-full bg-[#fff6d9]"><Plus className="size-4" /></button>
+                  <li key={i.key} className="cart-item relative flex gap-3.5 rounded-[1.35rem] p-3">
+                    {prod && <img src={prod.img} alt="" className="size-[4.5rem] shrink-0 rounded-2xl object-cover shadow-md ring-1 ring-black/5" />}
+                    <div className="min-w-0 flex-1 pr-7">
+                      <p className="truncate font-display text-[1.02rem] font-extrabold leading-snug">{itemName}</p>
+                      <p className="mt-0.5 text-xs font-semibold leading-relaxed text-[var(--dim)]">{sizeLabel ? (lang === "bn" ? sizeLabel.bn : sizeLabel.en) : i.size} · {t.sugar} {lang === "bn" ? bnNum(i.sugar) : i.sugar} · {t.ice} {iceLabel ? (lang === "bn" ? iceLabel.bn : iceLabel.en) : i.ice}</p>
+                      <div className="mt-2.5 flex items-center justify-between gap-2">
+                        <div className="cart-stepper flex items-center rounded-full p-1">
+                          <button type="button" aria-label={lang === "bn" ? "সংখ্যা কমান" : "Decrease quantity"} onClick={() => onQty(i.key, -1)} className="grid size-8 place-items-center rounded-full bg-white shadow-sm transition-transform active:scale-90"><Minus className="size-4" /></button>
+                          <span className="w-8 text-center font-display font-extrabold tabular-nums">{lang === "bn" ? bnNum(i.qty) : i.qty}</span>
+                          <button type="button" aria-label={lang === "bn" ? "সংখ্যা বাড়ান" : "Increase quantity"} onClick={() => onQty(i.key, 1)} className="grid size-8 place-items-center rounded-full bg-[#201500] text-[#ffc400] shadow-sm transition-transform active:scale-90"><Plus className="size-4" /></button>
                         </div>
-                        <span className="font-display font-extrabold">{money(i.unitPrice * i.qty)}</span>
+                        <span className="text-right">
+                          <span className="block font-display text-lg font-extrabold leading-none tabular-nums">{money(i.unitPrice * i.qty)}</span>
+                          {i.qty > 1 && <span className="mt-1 block text-[11px] font-semibold text-[var(--dim)]">{money(i.unitPrice)} × {lang === "bn" ? bnNum(i.qty) : i.qty}</span>}
+                        </span>
                       </div>
                     </div>
-                    <button type="button" aria-label={`${lang === "bn" ? "সরিয়ে ফেলুন" : "Remove"}: ${itemName}`} onClick={() => onRemove(i.key)} className="self-start text-red-600"><Trash2 className="size-5" /></button>
+                    <button type="button" aria-label={`${lang === "bn" ? "সরিয়ে ফেলুন" : "Remove"}: ${itemName}`} onClick={() => onRemove(i.key)} className="absolute right-3 top-3 grid size-8 place-items-center rounded-full bg-red-50 text-red-600 ring-1 ring-red-100 transition-transform active:scale-90"><Trash2 className="size-4" /></button>
                   </li>
                 );
               })}
             </ul>
-            {deliveryFee > 0 && (
-              <div className="mt-4 rounded-2xl bg-[#fff6d9] p-3.5">
-                <p className="flex items-center gap-2 text-sm font-bold"><RealIcon kind="truck" className="size-6" /> {t.addForFree} {money(FREE_DELIVERY_OVER - subtotal)} {t.freeHint}</p>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-black/10">
-                  <div className="h-full rounded-full bg-[#ff6a00] transition-all duration-500" style={{ width: `${Math.min(100, Math.round((subtotal / FREE_DELIVERY_OVER) * 100))}%` }} />
-                </div>
+
+            <div className={`mt-4 rounded-[1.35rem] p-4 ${deliveryFee > 0 ? "cart-free" : "bg-[#e7f6ec] ring-1 ring-[#15803d]/20"}`}>
+              <p className="flex items-center gap-2.5 text-sm font-extrabold">
+                <RealIcon kind="truck" className="size-7" />
+                {deliveryFee > 0 ? <span>{t.addForFree} <span className="text-[#e65100]">{money(FREE_DELIVERY_OVER - subtotal)}</span> {t.freeHint}</span> : <span className="text-[#15803d]">{t.freeUnlocked}</span>}
+                <span className="ml-auto font-display tabular-nums">{lang === "bn" ? bnNum(pct) : pct}%</span>
+              </p>
+              <div className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-black/10 shadow-inner" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+                <div className="cart-progress h-full rounded-full transition-all duration-700" style={{ width: `${pct}%` }} />
               </div>
-            )}
+            </div>
+
             <form className="mt-4" onSubmit={(e) => { e.preventDefault(); const ok = onApplyPromo(promoInput); setPromoMsg({ ok, text: ok ? t.promoApplied : t.promoInvalid }); if (ok) setPromoInput(""); }}>
               <label htmlFor="promo-code" className="flex items-center gap-1.5 text-sm font-extrabold"><Tag className="size-4 fill-[#fda4af] text-[#e11d48]" /> {t.promo}</label>
               {promo ? (
-                <p className="mt-2 flex items-center justify-between rounded-2xl bg-[#e7f6ec] px-4 py-2.5 font-bold text-[#15803d]">
+                <p className="mt-2 flex items-center justify-between rounded-2xl bg-[#e7f6ec] px-4 py-3 font-bold text-[#15803d] ring-1 ring-[#15803d]/25">
                   <span className="inline-flex items-center gap-1.5"><Check className="size-4" /> {promo.code} · −{money(discount)}</span>
-                  <button type="button" aria-label="Remove promo" onClick={() => { onClearPromo(); setPromoMsg(null); }} className="text-[#15803d]"><X className="size-5" /></button>
+                  <button type="button" aria-label="Remove promo" onClick={() => { onClearPromo(); setPromoMsg(null); }} className="grid size-8 place-items-center rounded-full bg-white/70 text-[#15803d]"><X className="size-4" /></button>
                 </p>
               ) : (
-                <div className="mt-2 flex gap-2">
-                  <input id="promo-code" aria-label={t.promo} value={promoInput} onChange={(e) => setPromoInput(e.target.value.toUpperCase())} placeholder={t.promoPh} className="min-w-0 flex-1 rounded-full bg-white px-4 py-2.5 font-bold uppercase ring-2 ring-[#201500]/10 outline-none focus:ring-[#e11d48]" />
-                  <button type="submit" className="shrink-0 rounded-full bg-[#e11d48] px-5 py-2.5 font-display font-extrabold text-white transition-transform active:scale-95">{t.apply}</button>
+                <div className="cart-promo mt-2 flex items-center gap-2 rounded-full p-1.5 pl-4">
+                  <input id="promo-code" aria-label={t.promo} value={promoInput} onChange={(e) => setPromoInput(e.target.value.toUpperCase())} placeholder={t.promoPh} autoCapitalize="characters" autoCorrect="off" className="min-w-0 flex-1 bg-transparent font-bold tracking-wide outline-none placeholder:font-semibold placeholder:normal-case placeholder:tracking-normal placeholder:text-[var(--dim)]/70" />
+                  <button type="submit" disabled={!promoInput.trim()} className="shrink-0 rounded-full bg-gradient-to-b from-[#fb7185] to-[#e11d48] px-5 py-2.5 font-display font-extrabold text-white shadow-md transition-all active:scale-95 disabled:opacity-40">{t.apply}</button>
                 </div>
               )}
-              {promoMsg && <p role="status" className={`mt-1.5 text-sm font-bold ${promoMsg.ok ? "text-[#15803d]" : "text-red-700"}`}>{promoMsg.text}</p>}
+              {promoMsg && <p role="status" className={`mt-2 text-sm font-bold ${promoMsg.ok ? "text-[#15803d]" : "text-red-700"}`}>{promoMsg.text}</p>}
             </form>
-            <dl className="mt-5 space-y-1.5 border-t-2 border-dashed border-[#201500]/15 pt-4 font-medium">
-              <div className="flex justify-between"><dt>{t.subtotal}</dt><dd className="font-bold">{money(subtotal)}</dd></div>
-              {discount > 0 && <div className="flex justify-between text-[#15803d]"><dt>{t.discount} ({promo?.code})</dt><dd className="font-bold">−{money(discount)}</dd></div>}
-              <div className="flex justify-between"><dt>{t.delivery}</dt><dd className="font-bold">{deliveryFee === 0 ? t.free : money(deliveryFee)}</dd></div>
-              <div className="flex justify-between font-display text-xl font-extrabold"><dt>{t.total}</dt><dd>{money(grandTotal)}</dd></div>
-            </dl>
-            <button type="button" onClick={onCheckout} className="mt-5 w-full rounded-full bg-[#ff6a00] py-4 font-display text-lg font-extrabold text-white shadow-lg transition-transform active:scale-[0.98]">{t.checkout} · {money(grandTotal)}</button>
+
+            <section aria-label={t.summary} className="cart-summary mt-5 rounded-[1.35rem] p-4">
+              <h4 className="font-display text-sm font-extrabold uppercase tracking-wider text-[var(--dim)]">{t.summary}</h4>
+              <dl className="mt-3 space-y-2 font-medium">
+                <div className="flex justify-between"><dt>{t.subtotal}</dt><dd className="font-bold tabular-nums">{money(subtotal)}</dd></div>
+                {discount > 0 && <div className="flex justify-between text-[#15803d]"><dt>{t.discount} ({promo?.code})</dt><dd className="font-bold tabular-nums">−{money(discount)}</dd></div>}
+                <div className="flex justify-between"><dt>{t.delivery}</dt><dd className={`font-bold tabular-nums ${deliveryFee === 0 ? "text-[#15803d]" : ""}`}>{deliveryFee === 0 ? t.free : money(deliveryFee)}</dd></div>
+                <div className="flex items-baseline justify-between border-t border-dashed border-[#201500]/20 pt-3 font-display"><dt className="text-base font-extrabold">{t.total}</dt><dd className="text-2xl font-extrabold tabular-nums">{money(grandTotal)}</dd></div>
+              </dl>
+            </section>
+
+            <button type="button" onClick={onCheckout} className="cart-cta mt-4 flex w-full items-center justify-center gap-2 rounded-full py-4 font-display text-lg font-extrabold text-white transition-transform active:scale-[0.98]">
+              {t.checkout} · {money(grandTotal)} <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" onClick={onClose} className="mt-2 w-full rounded-full py-2.5 font-display font-bold text-[var(--dim)] transition-colors hover:text-[var(--text)]">{t.continueShopping}</button>
           </>
         )}
       </div>
@@ -1218,42 +1244,57 @@ function CheckoutSheet({ t, lang, grandTotal, cart, deliveryFee, discount, onClo
     { id: "asap", label: t.slotAsap }, { id: "in ~1 hour", label: t.slot1h },
     { id: "in ~2 hours", label: t.slot2h }, { id: "this evening", label: t.slotEvening },
   ];
-  const inputCls = "w-full rounded-2xl bg-white px-4 py-3 font-medium ring-2 ring-[#201500]/10 outline-none focus:ring-[#ff6a00]";
+  const inputCls = "cart-input w-full rounded-2xl px-4 py-3.5 font-medium outline-none transition-shadow placeholder:text-[var(--dim)]/60";
+  const subtotal = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#201500]/60 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-label={t.checkout}>
-      <div className="sheet-up max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] bg-[var(--bg)] p-5 pb-safe sm:rounded-[2rem]">
-        <div className="flex items-center justify-between">
-          <h3 className="font-display text-2xl font-extrabold">{t.checkout}</h3>
-          <button type="button" aria-label={t.close} onClick={onClose} className="grid size-11 place-items-center rounded-full bg-white shadow"><X className="size-5" /></button>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#201500]/65 backdrop-blur-md sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={t.checkout}>
+      <div className="sheet-up cart-sheet max-h-[94dvh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] p-5 pb-safe shadow-2xl sm:rounded-[2rem] sm:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h3 className="font-display text-[1.7rem] font-extrabold leading-tight">{t.checkout}</h3>
+            <p className="mt-0.5 text-sm font-semibold text-[var(--dim)]">{t.checkoutSub}</p>
+          </div>
+          <button type="button" aria-label={t.close} onClick={onClose} className="cart-close grid size-11 shrink-0 place-items-center rounded-full"><X className="size-5" /></button>
         </div>
-        <form lang={lang} className="mt-4 space-y-3" onSubmit={(e) => { e.preventDefault(); if (!name.trim() || phone.trim().length < 5 || address.trim().length < 5) { setError(t.fillAll); return; } setError(""); orderMutation.mutate(); }}>
-          <div><label htmlFor="co-name" className="mb-1 block text-sm font-bold">{t.name}</label><input id="co-name" {...FIELDS.createOrder.customerName} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={inputCls} /></div>
-          <div><label htmlFor="co-phone" className="mb-1 block text-sm font-bold">{t.phone}</label><input id="co-phone" {...FIELDS.createOrder.phone} value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" placeholder="01XXXXXXXXX" className={inputCls} /></div>
-          <div><label htmlFor="co-address" className="mb-1 block text-sm font-bold">{t.address}</label><textarea id="co-address" {...FIELDS.createOrder.address} value={address} onChange={(e) => setAddress(e.target.value)} rows={2} className={inputCls} /></div>
+        <form lang={lang} className="mt-5 space-y-4" onSubmit={(e) => { e.preventDefault(); if (!name.trim() || phone.trim().length < 5 || address.trim().length < 5) { setError(t.fillAll); return; } setError(""); orderMutation.mutate(); }}>
+          <h4 className="font-display text-sm font-extrabold uppercase tracking-wider text-[var(--dim)]">{t.detailsTitle}</h4>
+          <div><label htmlFor="co-name" className="mb-1.5 block text-sm font-extrabold">{t.name} <span className="text-red-600">*</span></label><input id="co-name" {...FIELDS.createOrder.customerName} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={inputCls} /></div>
+          <div><label htmlFor="co-phone" className="mb-1.5 block text-sm font-extrabold">{t.phone} <span className="text-red-600">*</span></label><input id="co-phone" {...FIELDS.createOrder.phone} value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" placeholder="01XXXXXXXXX" className={inputCls} /></div>
+          <div><label htmlFor="co-address" className="mb-1.5 block text-sm font-extrabold">{t.address} <span className="text-red-600">*</span></label><textarea id="co-address" {...FIELDS.createOrder.address} value={address} onChange={(e) => setAddress(e.target.value)} rows={2} className={inputCls} /></div>
           <fieldset>
-            <legend className="mb-2 text-sm font-bold">{t.payment}</legend>
+            <legend className="mb-2.5 font-display text-sm font-extrabold uppercase tracking-wider text-[var(--dim)]">{t.payment}</legend>
             <div className="grid grid-cols-2 gap-2">
               {payOptions.map((o) => (
-                <button key={o.id} type="button" aria-label={o.label} title={o.label} aria-pressed={payment === o.id} onClick={() => setPayment(o.id)} className={`relative flex min-h-[3.25rem] flex-col items-center justify-center gap-1 rounded-2xl bg-white px-3 py-2 font-display text-sm font-extrabold tracking-wide text-[#201500] ring-2 ring-[#201500]/10 transition-all active:scale-[0.98] ${payment === o.id ? "ring-4 ring-[#201500]" : "opacity-80 hover:opacity-100"}`}>
+                <button key={o.id} type="button" aria-label={o.label} title={o.label} aria-pressed={payment === o.id} onClick={() => setPayment(o.id)} className={`cart-pay relative flex min-h-[4rem] flex-col items-center justify-center gap-1 rounded-[1.15rem] px-3 py-2.5 font-display text-sm font-extrabold tracking-wide transition-all active:scale-[0.98] ${payment === o.id ? "cart-pay-on" : "opacity-85 hover:opacity-100"}`}>
                   {o.symbol ? <BrandSymbol kind={o.symbol} alt={o.label} className={o.symbol === "nagad" ? "h-11" : "h-14"} /> : o.logo ? <img src={o.logo} alt={o.label} loading="lazy" className="h-9 w-auto max-w-[110px] object-contain" /> : <span className="rounded-md bg-[#16a34a] px-2 py-0.5 text-white">৳</span>}
                   {!o.iconOnly && <span>{o.label}{o.id === "Card" ? <img src={BRAND_LOGOS.mastercard} alt="Mastercard" loading="lazy" className="ml-1.5 inline h-4 w-auto object-contain align-middle" /> : null}</span>}
-                  {payment === o.id && <span className="absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-[#201500] text-[#ffc400]"><Check className="size-4" /></span>}
+                  {payment === o.id && <span className="absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-gradient-to-b from-[#ff9a3d] to-[#ff4d00] text-white shadow-md ring-2 ring-white"><Check className="size-4" /></span>}
                 </button>
               ))}
             </div>
           </fieldset>
           <div>
-            <label htmlFor="co-slot" className="mb-1 flex items-center gap-1.5 text-sm font-bold"><RealIcon kind="clock" className="size-5" /> {t.slot}</label>
+            <label htmlFor="co-slot" className="mb-1.5 flex items-center gap-1.5 text-sm font-extrabold"><RealIcon kind="clock" className="size-5" /> {t.slot}</label>
             <select id="co-slot" aria-label={t.slot} value={slot} onChange={(e) => setSlot(e.target.value)} className={inputCls}>
               {slotOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
             </select>
           </div>
-          <div><label htmlFor="co-note" className="mb-1 block text-sm font-bold">{t.note}</label><input id="co-note" {...FIELDS.createOrder.note} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t.notePh} className={inputCls} /></div>
-          {error && <p role="alert" className="text-sm font-bold text-red-700">{error}</p>}
-          <button type="submit" disabled={orderMutation.isPending || cart.length === 0} className="w-full rounded-full bg-[#ff6a00] py-4 font-display text-lg font-extrabold text-white shadow-lg transition-transform active:scale-[0.98] disabled:opacity-50">
-            {orderMutation.isPending ? t.ordering : `${t.placeOrder} · ${money(grandTotal)}`}
+          <div><label htmlFor="co-note" className="mb-1.5 block text-sm font-extrabold">{t.note}</label><input id="co-note" {...FIELDS.createOrder.note} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t.notePh} className={inputCls} /></div>
+          <section aria-label={t.summary} className="cart-summary rounded-[1.35rem] p-4">
+            <h4 className="font-display text-sm font-extrabold uppercase tracking-wider text-[var(--dim)]">{t.summary}</h4>
+            <dl className="mt-3 space-y-2 font-medium">
+              <div className="flex justify-between"><dt>{t.subtotal}</dt><dd className="font-bold tabular-nums">{money(subtotal)}</dd></div>
+              {discount > 0 && <div className="flex justify-between text-[#15803d]"><dt>{t.discount}</dt><dd className="font-bold tabular-nums">−{money(discount)}</dd></div>}
+              <div className="flex justify-between"><dt>{t.delivery}</dt><dd className={`font-bold tabular-nums ${deliveryFee === 0 ? "text-[#15803d]" : ""}`}>{deliveryFee === 0 ? t.free : money(deliveryFee)}</dd></div>
+              <div className="flex items-baseline justify-between border-t border-dashed border-[#201500]/20 pt-3 font-display"><dt className="text-base font-extrabold">{t.total}</dt><dd className="text-2xl font-extrabold tabular-nums">{money(grandTotal)}</dd></div>
+            </dl>
+          </section>
+          {error && <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-bold text-red-700 ring-1 ring-red-200">{error}</p>}
+          <button type="submit" disabled={orderMutation.isPending || cart.length === 0} className="cart-cta flex w-full items-center justify-center gap-2 rounded-full py-4 font-display text-lg font-extrabold text-white transition-transform active:scale-[0.98] disabled:opacity-50">
+            {orderMutation.isPending ? t.ordering : <>{t.placeOrder} · {money(grandTotal)} <span aria-hidden="true">→</span></>}
           </button>
+          <p className="flex items-center justify-center gap-1.5 pb-1 text-center text-xs font-semibold text-[var(--dim)]"><Check className="size-3.5 text-[#15803d]" /> {t.secureNote}</p>
         </form>
       </div>
     </div>

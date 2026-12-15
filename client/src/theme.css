@@ -365,3 +365,87 @@ html { scrollbar-width: thin; scrollbar-color: #ffb300 transparent; }
 @media (max-width: 767px) {
   .hero-juice { -webkit-text-stroke-width: 2px; }
 }
+
+/* ---- Premium cart + checkout ---- */
+.cart-sheet {
+  background: linear-gradient(180deg, #fffdf4 0%, #fff6d9 55%, #ffefc2 100%);
+  border: 1px solid rgba(255,255,255,0.7);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 30px 70px rgba(32,21,0,0.45);
+}
+.cart-close {
+  background: linear-gradient(145deg, #ffffff, #fff0c2);
+  border: 1px solid rgba(32,21,0,0.12);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 16px rgba(122,82,0,0.22);
+  transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), box-shadow 0.2s ease;
+}
+.cart-close:hover { transform: translateY(-1px) rotate(90deg); }
+.cart-close:active { transform: scale(0.9); }
+.cart-item {
+  background: linear-gradient(145deg, #ffffff 0%, #fffdf4 100%);
+  border: 1px solid rgba(32,21,0,0.06);
+  box-shadow: 0 10px 26px rgba(122,82,0,0.13), inset 0 1px 0 #fff;
+}
+.cart-stepper {
+  background: linear-gradient(145deg, #fff6d9, #ffe9a8);
+  border: 1px solid rgba(32,21,0,0.08);
+  box-shadow: inset 0 2px 6px rgba(122,82,0,0.16);
+}
+.cart-free {
+  background: linear-gradient(135deg, #fff3c4, #ffe082);
+  border: 1px solid rgba(245,158,11,0.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 8px 20px rgba(245,158,11,0.18);
+}
+.cart-progress {
+  background: linear-gradient(90deg, #ffb300, #ff6a00 60%, #ff4d00);
+  box-shadow: 0 2px 8px rgba(255,106,0,0.55), inset 0 1px 0 rgba(255,255,255,0.55);
+}
+.cart-promo {
+  background: #ffffff;
+  border: 2px solid rgba(32,21,0,0.10);
+  box-shadow: inset 0 2px 6px rgba(32,21,0,0.05), 0 6px 16px rgba(122,82,0,0.10);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.cart-promo:focus-within {
+  border-color: #e11d48;
+  box-shadow: 0 0 0 4px rgba(225,29,72,0.14), 0 8px 20px rgba(225,29,72,0.16);
+}
+.cart-summary {
+  background: linear-gradient(145deg, #ffffff, #fffaf0);
+  border: 1px solid rgba(32,21,0,0.07);
+  box-shadow: 0 10px 26px rgba(122,82,0,0.12), inset 0 1px 0 #fff;
+}
+.cart-cta {
+  background: linear-gradient(180deg, #ff9a3d 0%, #ff6a00 55%, #f45100 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -8px 16px rgba(0,0,0,0.14), 0 14px 30px rgba(255,106,0,0.45);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.22);
+}
+.cart-cta:hover { filter: brightness(1.05); }
+.cart-input {
+  background: #ffffff;
+  border: 2px solid rgba(32,21,0,0.10);
+  box-shadow: inset 0 2px 6px rgba(32,21,0,0.04);
+}
+.cart-input:focus {
+  border-color: #ff6a00;
+  box-shadow: 0 0 0 4px rgba(255,106,0,0.16), 0 8px 20px rgba(255,106,0,0.14);
+}
+.cart-pay {
+  background: linear-gradient(145deg, #ffffff, #fffaf0);
+  border: 2px solid rgba(32,21,0,0.10);
+  color: #201500;
+  box-shadow: 0 6px 16px rgba(122,82,0,0.10), inset 0 1px 0 #fff;
+}
+.cart-pay:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(122,82,0,0.16), inset 0 1px 0 #fff; }
+.cart-pay-on {
+  border-color: #ff6a00;
+  background: linear-gradient(145deg, #fff7e0, #ffe9b8);
+  box-shadow: 0 0 0 3px rgba(255,106,0,0.20), 0 12px 26px rgba(255,106,0,0.24), inset 0 1px 0 #fff;
+}
+/* Dark variants */
+.theme-dark .cart-sheet { background: linear-gradient(180deg, #2b2008, #1d1503); border-color: rgba(255,196,0,0.25); }
+.theme-dark .cart-item, .theme-dark .cart-summary, .theme-dark .cart-pay { background: linear-gradient(145deg, #3a2c0c, #2b2008); border-color: rgba(255,196,0,0.18); color: #fdf3d0; }
+.theme-dark .cart-pay-on { background: linear-gradient(145deg, #59400a, #40300a); border-color: #ff9a3d; }
+.theme-dark .cart-promo, .theme-dark .cart-input { background: #2b2008; border-color: rgba(255,196,0,0.25); color: #fdf3d0; }
+.theme-dark .cart-free { background: linear-gradient(135deg, #40300a, #59400a); border-color: rgba(255,179,0,0.4); }
+.theme-dark .cart-stepper { background: linear-gradient(145deg, #40300a, #2b2008); border-color: rgba(255,196,0,0.2); }
+.theme-dark .cart-close { background: linear-gradient(145deg, #59400a, #2b2008); border-color: rgba(255,196,0,0.3); color: #fdf3d0; }
