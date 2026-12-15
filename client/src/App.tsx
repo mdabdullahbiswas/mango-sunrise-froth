@@ -33,14 +33,31 @@ const BRAND_LOGOS = {
   whatsapp: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/120px-WhatsApp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20220228223904",
 } as const;
 
+/* Icon/symbol only (no wordmark): crops the real logo file to its symbol part.
+   bKash = pink origami bird, Nagad = running-figure mark, Rocket = paper-plane mark. */
+const BRAND_SYMBOLS = {
+  bkash: { src: BRAND_LOGOS.bkash, aspect: "425 / 520", imgWidth: "337%", left: "-201%", top: "-9%" },
+  nagad: { src: BRAND_LOGOS.nagad, aspect: "245 / 155", imgWidth: "229%", left: "-6%", top: "-42%" },
+  rocket: { src: BRAND_LOGOS.rocket, aspect: "280 / 230", imgWidth: "229%", left: "-91%", top: "-28%" },
+} as const;
+
+function BrandSymbol({ kind, alt, className = "h-10" }: { kind: keyof typeof BRAND_SYMBOLS; alt: string; className?: string }) {
+  const c = BRAND_SYMBOLS[kind];
+  return (
+    <span className={`relative inline-block shrink-0 overflow-hidden ${className}`} style={{ aspectRatio: c.aspect }} role="img" aria-label={alt} title={alt}>
+      <img src={c.src} alt="" aria-hidden="true" loading="lazy" className="absolute max-w-none" style={{ width: c.imgWidth, left: c.left, top: c.top }} />
+    </span>
+  );
+}
+
 function PaymentLogos({ compact = false }: { compact?: boolean }) {
   const chip = `inline-flex items-center justify-center rounded-lg bg-white shadow-sm ring-1 ring-black/5 ${compact ? "h-10 px-2.5" : "h-12 px-3"}`;
   const img = compact ? "h-7 w-auto max-w-[76px] object-contain" : "h-8 w-auto max-w-[92px] object-contain";
   return (
     <>
-      <span className={chip}><img src={BRAND_LOGOS.bkash} alt="bKash" loading="lazy" className={img} /></span>
-      <span className={chip}><img src={BRAND_LOGOS.nagad} alt="Nagad" loading="lazy" className={img} /></span>
-      <span className={chip}><img src={BRAND_LOGOS.rocket} alt="Rocket" loading="lazy" className={img} /></span>
+      <span className={chip}><BrandSymbol kind="bkash" alt="bKash" className={compact ? "h-8" : "h-10"} /></span>
+      <span className={chip}><BrandSymbol kind="nagad" alt="Nagad" className={compact ? "h-7" : "h-8"} /></span>
+      <span className={chip}><BrandSymbol kind="rocket" alt="Rocket" className={compact ? "h-8" : "h-10"} /></span>
       <span className={chip}><img src={BRAND_LOGOS.banglaQr} alt="Bangla QR" loading="lazy" className={compact ? "h-8 w-auto object-contain" : "h-10 w-auto object-contain"} /></span>
       <span className={chip}><img src={BRAND_LOGOS.visa} alt="Visa" loading="lazy" className={img} /></span>
       <span className={chip}><img src={BRAND_LOGOS.mastercard} alt="Mastercard" loading="lazy" className={compact ? "h-7 w-auto object-contain" : "h-8 w-auto object-contain"} /></span>
@@ -1189,11 +1206,11 @@ function CheckoutSheet({ t, lang, grandTotal, cart, deliveryFee, discount, onClo
     onSuccess: (data) => { queryClient.invalidateQueries({ queryKey: ["shop"] }); onDone(data.id); },
     onError: () => setError(t.fillAll),
   });
-  const payOptions: { id: typeof payment; label: string; logo?: string; iconOnly?: boolean }[] = [
+  const payOptions: { id: typeof payment; label: string; logo?: string; iconOnly?: boolean; symbol?: keyof typeof BRAND_SYMBOLS }[] = [
     { id: "Cash on Delivery", label: t.cash },
-    { id: "bKash", label: t.bkash, logo: BRAND_LOGOS.bkash, iconOnly: true },
-    { id: "Nagad", label: t.nagad, logo: BRAND_LOGOS.nagad, iconOnly: true },
-    { id: "Rocket", label: "Rocket", logo: BRAND_LOGOS.rocket, iconOnly: true },
+    { id: "bKash", label: t.bkash, symbol: "bkash", iconOnly: true },
+    { id: "Nagad", label: t.nagad, symbol: "nagad", iconOnly: true },
+    { id: "Rocket", label: "Rocket", symbol: "rocket", iconOnly: true },
     { id: "Bangla QR", label: "Bangla QR", logo: BRAND_LOGOS.banglaQr },
     { id: "Card", label: t.card, logo: BRAND_LOGOS.visa },
   ];
@@ -1219,7 +1236,7 @@ function CheckoutSheet({ t, lang, grandTotal, cart, deliveryFee, discount, onClo
             <div className="grid grid-cols-2 gap-2">
               {payOptions.map((o) => (
                 <button key={o.id} type="button" aria-label={o.label} title={o.label} aria-pressed={payment === o.id} onClick={() => setPayment(o.id)} className={`relative flex min-h-[3.25rem] flex-col items-center justify-center gap-1 rounded-2xl bg-white px-3 py-2 font-display text-sm font-extrabold tracking-wide text-[#201500] ring-2 ring-[#201500]/10 transition-all active:scale-[0.98] ${payment === o.id ? "ring-4 ring-[#201500]" : "opacity-80 hover:opacity-100"}`}>
-                  {o.logo ? <img src={o.logo} alt={o.label} loading="lazy" className={`${o.iconOnly ? "h-12 max-w-[140px]" : "h-9 max-w-[110px]"} w-auto object-contain`} /> : <span className="rounded-md bg-[#16a34a] px-2 py-0.5 text-white">৳</span>}
+                  {o.symbol ? <BrandSymbol kind={o.symbol} alt={o.label} className={o.symbol === "nagad" ? "h-11" : "h-14"} /> : o.logo ? <img src={o.logo} alt={o.label} loading="lazy" className="h-9 w-auto max-w-[110px] object-contain" /> : <span className="rounded-md bg-[#16a34a] px-2 py-0.5 text-white">৳</span>}
                   {!o.iconOnly && <span>{o.label}{o.id === "Card" ? <img src={BRAND_LOGOS.mastercard} alt="Mastercard" loading="lazy" className="ml-1.5 inline h-4 w-auto object-contain align-middle" /> : null}</span>}
                   {payment === o.id && <span className="absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-[#201500] text-[#ffc400]"><Check className="size-4" /></span>}
                 </button>
