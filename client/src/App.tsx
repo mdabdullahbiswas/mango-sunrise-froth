@@ -19,37 +19,28 @@ import cloudImg from "./assets/cloud.jpg";
 import freshImg from "./assets/fresh.jpg";
 import sparkImg from "./assets/spark.jpg";
 import goldImg from "./assets/gold.jpg";
+import bkashIcon from "./assets/bkash-icon.png";
+import nagadIcon from "./assets/nagad-icon.png";
+import rocketIcon from "./assets/rocket-icon.png";
 
 const FIELDS = actionFields<typeof Actions>();
 
 /* Real brand logo files in their original colours — never redrawn/recoloured. */
 const BRAND_LOGOS = {
-  bkash: "https://mfsguide.com/assets/images/logo-bkash.svg",
-  nagad: "https://logotyp.us/file/nagad.svg",
-  rocket: "https://mfsguide.com/assets/images/logo-rocket.png",
   banglaQr: "https://mfsguide.com/assets/images/logo-bangla-qr.png",
   visa: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Visa_Inc._logo_%282021%E2%80%93present%29.svg/120px-Visa_Inc._logo_%282021%E2%80%93present%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
   mastercard: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Mastercard_2019_logo.svg/120px-Mastercard_2019_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail",
   whatsapp: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/120px-WhatsApp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20220228223904",
 } as const;
 
-/* Icon/symbol only (no wordmark): crops the real logo file to its symbol part.
-   bKash = pink origami bird, Nagad = running-figure mark, Rocket = paper-plane mark. */
-const BRAND_SYMBOLS = {
-  /* Generous clear space around each mark; Rocket is shifted so no
-     wordmark fragments enter the crop, Nagad so its base is not clipped. */
-  bkash: { src: BRAND_LOGOS.bkash, aspect: "425 / 520", imgWidth: "298%", left: "-172%", top: "-3%" },
-  nagad: { src: BRAND_LOGOS.nagad, aspect: "245 / 165", imgWidth: "202%", left: "1%", top: "-36%" },
-  rocket: { src: BRAND_LOGOS.rocket, aspect: "280 / 225", imgWidth: "202%", left: "-74%", top: "-15%" },
-} as const;
+/* Icon/symbol only (no wordmark, no fragments): dedicated transparent
+   symbol files cut from the real brand marks and visually verified —
+   bKash pink origami bird, Nagad swirl mark, Rocket paper-plane mark.
+   No CSS cropping of wordmark logos, so nothing can clip or leak text. */
+const BRAND_SYMBOLS = { bkash: bkashIcon, nagad: nagadIcon, rocket: rocketIcon } as const;
 
 function BrandSymbol({ kind, alt, className = "h-10" }: { kind: keyof typeof BRAND_SYMBOLS; alt: string; className?: string }) {
-  const c = BRAND_SYMBOLS[kind];
-  return (
-    <span className={`relative inline-block shrink-0 overflow-hidden ${className}`} style={{ aspectRatio: c.aspect }} role="img" aria-label={alt} title={alt}>
-      <img src={c.src} alt="" aria-hidden="true" loading="lazy" className="absolute max-w-none" style={{ width: c.imgWidth, left: c.left, top: c.top }} />
-    </span>
-  );
+  return <img src={BRAND_SYMBOLS[kind]} alt={alt} title={alt} loading="lazy" className={`${className} w-auto shrink-0 object-contain`} />;
 }
 
 function PaymentLogos({ compact = false }: { compact?: boolean }) {
@@ -59,7 +50,7 @@ function PaymentLogos({ compact = false }: { compact?: boolean }) {
   return (
     <>
       <span className={chip}><BrandSymbol kind="bkash" alt="bKash" className={compact ? "h-8" : "h-10"} /></span>
-      <span className={chip}><BrandSymbol kind="nagad" alt="Nagad" className={compact ? "h-[1.65rem]" : "h-8"} /></span>
+      <span className={chip}><BrandSymbol kind="nagad" alt="Nagad" className={compact ? "h-8" : "h-10"} /></span>
       <span className={chip}><BrandSymbol kind="rocket" alt="Rocket" className={compact ? "h-8" : "h-10"} /></span>
       <span className={chip}><img src={BRAND_LOGOS.banglaQr} alt="Bangla QR" loading="lazy" className={`${compact ? "h-8" : "h-10"} w-auto object-contain`} /></span>
       <span className={chip}><img src={BRAND_LOGOS.visa} alt="Visa" loading="lazy" className={`${compact ? "h-6" : "h-7"} w-auto max-w-full object-contain`} /></span>
@@ -1306,7 +1297,7 @@ function CheckoutSheet({ t, lang, grandTotal, cart, deliveryFee, discount, onClo
             <div className="grid grid-cols-2 gap-2">
               {payOptions.map((o) => (
                 <button key={o.id} type="button" aria-label={o.label} title={o.label} aria-pressed={payment === o.id} onClick={() => setPayment(o.id)} className={`cart-pay relative flex min-h-[4rem] flex-col items-center justify-center gap-1 rounded-[1.15rem] px-3 py-2.5 font-display text-sm font-extrabold tracking-wide transition-all active:scale-[0.98] ${payment === o.id ? "cart-pay-on" : "opacity-85 hover:opacity-100"}`}>
-                  {o.symbol ? <BrandSymbol kind={o.symbol} alt={o.label} className={o.symbol === "nagad" ? "h-10" : "h-12"} /> : o.logo ? <img src={o.logo} alt={o.label} loading="lazy" className="h-10 w-auto max-w-[110px] object-contain" /> : <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-b from-[#22c55e] to-[#15803d] text-lg font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_6px_14px_rgba(22,163,74,0.35)]">৳</span>}
+                  {o.symbol ? <BrandSymbol kind={o.symbol} alt={o.label} className="h-12" /> : o.logo ? <img src={o.logo} alt={o.label} loading="lazy" className="h-10 w-auto max-w-[110px] object-contain" /> : <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-b from-[#22c55e] to-[#15803d] text-lg font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_6px_14px_rgba(22,163,74,0.35)]">৳</span>}
                   {!o.iconOnly && <span>{o.label}{o.id === "Card" ? <img src={BRAND_LOGOS.mastercard} alt="Mastercard" loading="lazy" className="ml-1.5 inline h-4 w-auto object-contain align-middle" /> : null}</span>}
                   {payment === o.id && <span className="absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-gradient-to-b from-[#ff9a3d] to-[#ff4d00] text-white shadow-md ring-2 ring-white"><Check className="size-4" /></span>}
                 </button>
