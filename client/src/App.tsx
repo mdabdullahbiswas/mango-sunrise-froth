@@ -87,7 +87,7 @@ interface Product {
 }
 
 const PRODUCTS: Product[] = [
-  { id: "sunrise-froth", nameEn: "Mango Sunrise Froth", nameBn: "ম্যাংগো সানরাইজ ফ্রথ", descEn: "Velvety Alphonso mango topped with citrus foam and fresh mango cubes.", descBn: "মোলায়েম আলফোনসো আমের ওপর সাইট্রাস ফোম ও তাজা আমের টুকরো।", price: 220, category: "signature", kcal: 240, baseRating: 4.9, img: sunriseImg, dairy: true, tagEn: "Signature", tagBn: "সিগনেচার" },
+  { id: "sunrise-froth", nameEn: "Signature Mango Froth", nameBn: "সিগনেচার ম্যাংগো ফ্রথ", descEn: "Velvety Alphonso mango topped with citrus foam and fresh mango cubes.", descBn: "মোলায়েম আলফোনসো আমের ওপর সাইট্রাস ফোম ও তাজা আমের টুকরো।", price: 220, category: "signature", kcal: 240, baseRating: 4.9, img: sunriseImg, dairy: true, tagEn: "Signature", tagBn: "সিগনেচার" },
   { id: "alphonso-classic", nameEn: "Alphonso Classic Smoothie", nameBn: "আলফোনসো ক্লাসিক স্মুদি", descEn: "Rich and creamy, made with pure mango and silky yogurt.", descBn: "খাঁটি আম ও মসৃণ দইয়ে তৈরি ঘন, ক্রিমি স্মুদি।", price: 180, category: "smoothie", kcal: 260, baseRating: 4.8, img: classicImg, dairy: true },
   { id: "royal-lassi", nameEn: "Royal Mango Lassi", nameBn: "রয়েল ম্যাংগো লাচ্ছি", descEn: "Thick curd blended with ripe mango, saffron and pistachio.", descBn: "ঘন দইয়ের সঙ্গে পাকা আম, জাফরান ও পেস্তার সমন্বয়।", price: 160, category: "lassi", kcal: 280, baseRating: 4.9, img: royalImg, dairy: true, tagEn: "Bestseller", tagBn: "বেস্টসেলার" },
   { id: "garden-lassi", nameEn: "Garden Mango Lassi", nameBn: "গার্ডেন ম্যাংগো লাচ্ছি", descEn: "A light lassi with mint, mango pieces and a hint of cardamom.", descBn: "পুদিনা, আমের টুকরো ও এলাচের সুবাসে হালকা লাচ্ছি।", price: 150, category: "lassi", kcal: 230, baseRating: 4.7, img: lassiImg, dairy: true },
@@ -126,14 +126,14 @@ const T = {
     orderDone: "Your order is confirmed!", orderDoneSub: "We are preparing your drinks and will call you shortly.", orderNo: "Order no.",
     myOrders: "My orders", items: "items", viewCart: "View cart", continueShopping: "Continue browsing",
     addedToCart: "Added to your cart", removedFav: "Removed from favourites", addedFav: "Saved to favourites",
-    whyTitle: "Why Mango Sunrise Froth?", step1T: "Made your way", step1D: "Choose your size, sweetness and ice level.",
+    whyTitle: "Why Mango Juice Bar?", step1T: "Made your way", step1D: "Choose your size, sweetness and ice level.",
     step2T: "Blended fresh", step2D: "We prepare your drink only after you order.",
     step3T: "Delivered chilled", step3D: "At your door within 30–45 minutes.",
     visitTitle: "Visit us", visitSub: "Find us at three locations across Dhaka.",
     openDaily: "Open daily, 9:00 AM – 11:00 PM", callUs: "Call to order",
     reviewsTitle: "What our customers say", cash: "Cash on delivery", bkash: "bKash", nagad: "Nagad", card: "Card",
     fillAll: "Please provide your name, mobile number and delivery address.", onlyFavs: "Showing favourites only",
-    about: "About", faq: "FAQ", offers: "Offers", contact: "Contact", darkMode: "Dark mode", lightMode: "Light mode", home: "Mango Sunrise Froth — go to home",
+    about: "About", faq: "FAQ", offers: "Offers", contact: "Contact", darkMode: "Dark mode", lightMode: "Light mode", home: "Mango Juice Bar — go to home",
     aboutTitle: "Fresh sunshine in every glass",
     aboutText: "We select ripe Alphonso and Himsagar mangoes every morning and blend them only after you order — never with artificial syrup.",
     deliveryTitle: "Delivery information",
@@ -153,7 +153,7 @@ const T = {
     reorder: "Order again", copyAddress: "Copy address", copied: "Address copied to clipboard.", backTop: "Back to top",
     containsMilk: "Contains dairy", dairyFree: "Dairy-free", whatsapp: "WhatsApp",
     slot: "Preferred delivery time", slotAsap: "As soon as possible", slot1h: "In approximately 1 hour", slot2h: "In approximately 2 hours", slotEvening: "This evening",
-    privacyText: "Your name, mobile number and address are used solely to process and deliver your order. We never sell your personal information. Your order history is retained for order tracking and Mango Club points. For any questions, please contact hello@mangosunrisefroth.com.",
+    privacyText: "Your name, mobile number and address are used solely to process and deliver your order. We never sell your personal information. Your order history is retained for order tracking and Mango Club points. For any questions, please contact hello@mangojuicebar.com.",
     close: "Close", details: "View details", photo: "Photo", star: "star", stars: "stars", reviewCount: "reviews",
     termsText: "Preparation begins immediately after your order is confirmed. To cancel, please call us within 5 minutes. If anything is wrong with your order, let us know within one hour and we will remake it or arrange a refund.",
   },
@@ -172,14 +172,14 @@ const T = {
     orderDone: "আপনার অর্ডার নিশ্চিত হয়েছে!", orderDoneSub: "আপনার পানীয় প্রস্তুত করা হচ্ছে। শীঘ্রই ফোনে যোগাযোগ করা হবে।", orderNo: "অর্ডার নম্বর",
     myOrders: "আমার অর্ডারসমূহ", items: "টি পানীয়", viewCart: "কার্ট দেখুন", continueShopping: "মেনুতে ফিরে যান",
     addedToCart: "কার্টে যোগ করা হয়েছে", removedFav: "পছন্দের তালিকা থেকে সরানো হয়েছে", addedFav: "পছন্দের তালিকায় সংরক্ষিত হয়েছে",
-    whyTitle: "কেন ম্যাংগো সানরাইজ ফ্রথ?", step1T: "আপনার পছন্দ অনুযায়ী", step1D: "পরিমাণ, মিষ্টি ও বরফের মাত্রা নিজেই নির্ধারণ করুন।",
+    whyTitle: "কেন ম্যাংগো জুস বার?", step1T: "আপনার পছন্দ অনুযায়ী", step1D: "পরিমাণ, মিষ্টি ও বরফের মাত্রা নিজেই নির্ধারণ করুন।",
     step2T: "তাজা ব্লেন্ড করা হয়", step2D: "অর্ডার পাওয়ার পরই আপনার পানীয় প্রস্তুত করা হয়।",
     step3T: "ঠান্ডা অবস্থায় ডেলিভারি", step3D: "৩০–৪৫ মিনিটের মধ্যে আপনার ঠিকানায় পৌঁছে দেওয়া হয়।",
     visitTitle: "আমাদের শাখাসমূহ", visitSub: "ঢাকায় আমাদের তিনটি শাখায় আপনাকে স্বাগতম।",
     openDaily: "প্রতিদিন সকাল ৯:০০টা – রাত ১১:০০টা পর্যন্ত খোলা", callUs: "অর্ডারের জন্য কল করুন",
     reviewsTitle: "গ্রাহকরা যা বলেছেন", cash: "ডেলিভারির সময় নগদ পরিশোধ", bkash: "বিকাশ", nagad: "নগদ", card: "কার্ড",
     fillAll: "অনুগ্রহ করে আপনার নাম, মোবাইল নম্বর ও ডেলিভারির ঠিকানা দিন।", onlyFavs: "শুধু পছন্দের পানীয় দেখানো হচ্ছে",
-    about: "আমাদের সম্পর্কে", faq: "সাধারণ জিজ্ঞাসা", offers: "বিশেষ অফার", contact: "যোগাযোগ", darkMode: "ডার্ক মোড চালু করুন", lightMode: "লাইট মোড চালু করুন", home: "ম্যাংগো সানরাইজ ফ্রথ — মূল পৃষ্ঠায় যান",
+    about: "আমাদের সম্পর্কে", faq: "সাধারণ জিজ্ঞাসা", offers: "বিশেষ অফার", contact: "যোগাযোগ", darkMode: "ডার্ক মোড চালু করুন", lightMode: "লাইট মোড চালু করুন", home: "ম্যাংগো জুস বার — মূল পৃষ্ঠায় যান",
     aboutTitle: "প্রতিটি গ্লাসে তাজা আমের স্বাদ",
     aboutText: "প্রতিদিন সকালে বাছাই করা পাকা আলফোনসো ও হিমসাগর আম অর্ডার পাওয়ার পরই ব্লেন্ড করা হয়। আমরা কখনোই কৃত্রিম সিরাপ ব্যবহার করি না।",
     deliveryTitle: "ডেলিভারি সংক্রান্ত তথ্য",
@@ -199,7 +199,7 @@ const T = {
     reorder: "পুনরায় অর্ডার করুন", copyAddress: "ঠিকানা অনুলিপি করুন", copied: "ঠিকানা অনুলিপি করা হয়েছে।", backTop: "পৃষ্ঠার শুরুতে যান",
     containsMilk: "দুগ্ধজাত উপাদান রয়েছে", dairyFree: "দুগ্ধজাত উপাদানমুক্ত", whatsapp: "হোয়াটসঅ্যাপ",
     slot: "পছন্দের ডেলিভারির সময়", slotAsap: "যত দ্রুত সম্ভব", slot1h: "প্রায় ১ ঘণ্টা পরে", slot2h: "প্রায় ২ ঘণ্টা পরে", slotEvening: "আজ সন্ধ্যায়",
-    privacyText: "আপনার নাম, মোবাইল নম্বর ও ঠিকানা কেবল অর্ডার প্রক্রিয়াকরণ ও ডেলিভারির উদ্দেশ্যে ব্যবহৃত হয়। আমরা কখনোই আপনার ব্যক্তিগত তথ্য বিক্রি করি না। অর্ডার অনুসন্ধান ও ম্যাংগো ক্লাব পয়েন্টের জন্য আপনার অর্ডারের ইতিহাস সংরক্ষণ করা হয়। যেকোনো প্রশ্নের জন্য যোগাযোগ করুন: hello@mangosunrisefroth.com।",
+    privacyText: "আপনার নাম, মোবাইল নম্বর ও ঠিকানা কেবল অর্ডার প্রক্রিয়াকরণ ও ডেলিভারির উদ্দেশ্যে ব্যবহৃত হয়। আমরা কখনোই আপনার ব্যক্তিগত তথ্য বিক্রি করি না। অর্ডার অনুসন্ধান ও ম্যাংগো ক্লাব পয়েন্টের জন্য আপনার অর্ডারের ইতিহাস সংরক্ষণ করা হয়। যেকোনো প্রশ্নের জন্য যোগাযোগ করুন: hello@mangojuicebar.com।",
     close: "বন্ধ করুন", details: "বিস্তারিত দেখুন", photo: "ছবি", star: "তারকা", stars: "তারকা", reviewCount: "টি মতামত",
     termsText: "অর্ডার নিশ্চিত হওয়ার পরপরই পানীয় প্রস্তুত করা শুরু হয়। অর্ডার বাতিল করতে অনুগ্রহ করে ৫ মিনিটের মধ্যে ফোন করুন। অর্ডারে কোনো ত্রুটি থাকলে এক ঘণ্টার মধ্যে জানান; আমরা পুনরায় তৈরি করে দেব অথবা অর্থ ফেরতের ব্যবস্থা করব।",
   },
@@ -210,7 +210,7 @@ type Dict = { [K in keyof (typeof T)["en"]]: string };
 const LOCATIONS = [
   { nameEn: "Dhanmondi Flagship", nameBn: "ধানমন্ডি ফ্ল্যাগশিপ", addrEn: "House 12, Road 5, Dhanmondi, Dhaka 1205", addrBn: "বাড়ি ১২, রোড ৫, ধানমন্ডি, ঢাকা ১২০৫", phone: "+880 1700-000001" },
   { nameEn: "Uttara Corner", nameBn: "উত্তরা কর্নার", addrEn: "Sector 11, Road 13, Uttara, Dhaka 1230", addrBn: "সেক্টর ১১, রোড ১৩, উত্তরা, ঢাকা ১২৩০", phone: "+880 1700-000002" },
-  { nameEn: "Mirpur Sunrise Bar", nameBn: "মিরপুর সানরাইজ বার", addrEn: "Mirpur 10 Circle, Dhaka 1216", addrBn: "মিরপুর ১০ গোলচত্বর, ঢাকা ১২১৬", phone: "+880 1700-000003" },
+  { nameEn: "Mirpur Juice Bar", nameBn: "মিরপুর জুস বার", addrEn: "Mirpur 10 Circle, Dhaka 1216", addrBn: "মিরপুর ১০ গোলচত্বর, ঢাকা ১২১৬", phone: "+880 1700-000003" },
 ];
 
 const FAQ: Record<Lang, { q: string; a: string }[]> = {
@@ -371,6 +371,10 @@ export function App() {
   }, [anyModal]);
 
   useEffect(() => {
+    document.title = lang === "bn" ? "ম্যাংগো জুস বার" : "Mango Juice Bar";
+  }, [lang]);
+
+  useEffect(() => {
     document.documentElement.classList.toggle("theme-dark", theme === "dark");
     try { localStorage.setItem("msf-theme", theme); } catch { /* ignore */ }
   }, [theme]);
@@ -470,7 +474,7 @@ export function App() {
             <span className="grid size-10 place-items-center rounded-full bg-[#201500] text-[#ffc400]"><Sparkles className="size-5" /></span>
             <span className="leading-none">
               <span className="font-display block text-lg font-extrabold tracking-tight">MANGO</span>
-              <span className="block text-[11px] font-semibold tracking-[0.22em] text-[#7a5c14]">SUNRISE FROTH</span>
+              <span className="block text-[11px] font-semibold tracking-[0.22em] text-[#7a5c14]">JUICE BAR</span>
             </span>
           </button>
           <nav className="ml-8 hidden items-center gap-5 text-sm font-bold lg:flex" aria-label={lang === "bn" ? "বিভাগসমূহ" : "Page sections"}>
@@ -510,8 +514,8 @@ export function App() {
             <p className="rise inline-flex items-center gap-1.5 rounded-full bg-[#201500] px-3 py-1 text-xs font-bold tracking-wide text-[#ffc400]"><Leaf className="size-3.5 fill-[#22c55e] text-[#22c55e]" /> {t.fresh100} · {t.noSyrup}</p>
             <h1 className="font-display keep-latin mt-4 font-extrabold leading-[0.88] tracking-tight">
               <span className="rise rise-1 block text-[19vw] md:text-[7.5rem]">MANGO</span>
-              <span className="rise rise-2 text-outline block text-[13vw] md:text-[5rem]">SUNRISE</span>
-              <span className="rise rise-2 block text-[13vw] md:text-[5rem]">FROTH<span className="text-[#ff6a00]">.</span></span>
+              <span className="rise rise-2 text-outline block text-[13vw] md:text-[5rem]">JUICE</span>
+              <span className="rise rise-2 block text-[13vw] md:text-[5rem]">BAR<span className="text-[#ff6a00]">.</span></span>
             </h1>
             <p className="rise rise-3 mt-4 max-w-md text-base font-medium text-[#4a3503] md:text-lg">{t.heroSub}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -523,7 +527,7 @@ export function App() {
           <div className="relative mx-auto w-full max-w-sm will-change-transform" style={{ transform: `translateY(${scrollY * -0.06}px)` }}>
             {hero3dFailed ? (
               <div className="animate-floaty overflow-hidden rounded-t-[999px] rounded-b-[2rem] border-4 border-[#201500] shadow-[0_24px_48px_rgba(32,21,0,0.28)]">
-                <img src={heroImg} alt={lang === "bn" ? "ম্যাংগো সানরাইজ ফ্রথ — তাজা আমসহ আমের স্মুদির লম্বা গ্লাস" : "Mango Sunrise Froth — a tall glass of mango smoothie with fresh mango"} className="aspect-[4/5] w-full object-cover" />
+                <img src={heroImg} alt={lang === "bn" ? "ম্যাংগো জুস বার — তাজা আমসহ আমের স্মুদির লম্বা গ্লাস" : "Mango Juice Bar — a tall glass of mango smoothie with fresh mango"} className="aspect-[4/5] w-full object-cover" />
               </div>
             ) : (
               <div className="relative aspect-[4/5] w-full">
@@ -672,7 +676,7 @@ export function App() {
                 <div className="mt-5 flex flex-wrap gap-2 border-t border-dashed border-[#fff6d9]/20 pt-4">
                   <a href="tel:+8801700000001" className="inline-flex items-center gap-2 rounded-full bg-[#ffc400] px-4 py-2.5 text-sm font-bold text-[#201500]"><RealIcon kind="phone" className="size-5" /> {t.callUs}: +880 1700-000001</a>
                   <a href="https://wa.me/8801700000001" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-2.5 text-sm font-bold text-white"><img src={BRAND_LOGOS.whatsapp} alt="" aria-hidden="true" className="size-5 object-contain" /> {t.whatsapp}</a>
-                  <a href="mailto:hello@mangosunrisefroth.com" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold text-[#fff6d9] ring-1 ring-[#fff6d9]/30"><RealIcon kind="mail" className="size-5" /> {t.emailLabel}</a>
+                  <a href="mailto:hello@mangojuicebar.com" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold text-[#fff6d9] ring-1 ring-[#fff6d9]/30"><RealIcon kind="mail" className="size-5" /> {t.emailLabel}</a>
                 </div>
               </div>
             </Reveal>
@@ -807,7 +811,7 @@ export function App() {
       <footer className="bg-[#201500] py-6 text-[#fff6d9]">
         <div className="mx-auto grid max-w-6xl gap-5 px-4 sm:grid-cols-2 md:grid-cols-[1.3fr_0.7fr_1fr]">
           <div>
-            <button type="button" aria-label={t.home} onClick={goHome} className="font-display rounded-lg text-left text-lg font-extrabold tracking-tight text-[#ffc400] transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffc400] active:scale-95">MANGO SUNRISE FROTH</button>
+            <button type="button" aria-label={t.home} onClick={goHome} className="font-display rounded-lg text-left text-lg font-extrabold tracking-tight text-[#ffc400] transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffc400] active:scale-95">MANGO JUICE BAR</button>
             <p className="mt-1 max-w-xs text-[13px] font-medium leading-snug text-[#fff6d9]/70">{lang === "bn" ? "ঢাকায় প্রতিদিন তাজা আম ব্লেন্ড করা হয়। সকাল ৯:০০টা – রাত ১১:০০টা।" : "Fresh mango, blended daily in Dhaka. Open 9:00 AM – 11:00 PM."}</p>
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5" aria-label={t.payments}>
               <PaymentLogos compact />
@@ -826,12 +830,12 @@ export function App() {
             <p className="font-display text-sm font-bold text-[#ffc400]">{t.contact}</p>
             <p className="mt-1.5 flex items-start gap-1.5"><RealIcon kind="pin" className="mt-0.5 size-5" /> {lang === "bn" ? LOCATIONS[0]!.addrBn : LOCATIONS[0]!.addrEn}</p>
             <p className="mt-1 flex items-center gap-1.5"><RealIcon kind="phone" className="size-5" /> <a href="tel:+8801700000001" className="hover:underline">+880 1700-000001</a></p>
-            <p className="mt-1 flex items-center gap-1.5"><RealIcon kind="mail" className="size-5" /> <a href="mailto:hello@mangosunrisefroth.com" className="hover:underline">hello@mangosunrisefroth.com</a></p>
+            <p className="mt-1 flex items-center gap-1.5"><RealIcon kind="mail" className="size-5" /> <a href="mailto:hello@mangojuicebar.com" className="hover:underline">hello@mangojuicebar.com</a></p>
             <p className="mt-1 flex items-center gap-1.5"><RealIcon kind="clock" className="size-5" /> {t.openDaily}</p>
           </div>
         </div>
         <div className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-[#fff6d9]/15 px-4 pt-3.5 text-[11px] font-semibold text-[#fff6d9]/60">
-          <p>© 2026 Mango Sunrise Froth · {t.rights}</p>
+          <p>© 2026 Mango Juice Bar · {t.rights}</p>
           <div className="flex gap-4">
             <button type="button" onClick={() => setLegalView("privacy")} className="transition-opacity hover:opacity-70">{t.privacy}</button>
             <button type="button" onClick={() => setLegalView("terms")} className="transition-opacity hover:opacity-70">{t.terms}</button>
