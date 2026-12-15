@@ -36,9 +36,11 @@ const BRAND_LOGOS = {
 /* Icon/symbol only (no wordmark): crops the real logo file to its symbol part.
    bKash = pink origami bird, Nagad = running-figure mark, Rocket = paper-plane mark. */
 const BRAND_SYMBOLS = {
-  bkash: { src: BRAND_LOGOS.bkash, aspect: "425 / 520", imgWidth: "337%", left: "-201%", top: "-9%" },
-  nagad: { src: BRAND_LOGOS.nagad, aspect: "245 / 155", imgWidth: "229%", left: "-6%", top: "-42%" },
-  rocket: { src: BRAND_LOGOS.rocket, aspect: "280 / 230", imgWidth: "229%", left: "-91%", top: "-28%" },
+  /* Generous clear space around each mark; Rocket is shifted so no
+     wordmark fragments enter the crop, Nagad so its base is not clipped. */
+  bkash: { src: BRAND_LOGOS.bkash, aspect: "425 / 520", imgWidth: "298%", left: "-172%", top: "-3%" },
+  nagad: { src: BRAND_LOGOS.nagad, aspect: "245 / 165", imgWidth: "202%", left: "1%", top: "-36%" },
+  rocket: { src: BRAND_LOGOS.rocket, aspect: "280 / 225", imgWidth: "202%", left: "-74%", top: "-15%" },
 } as const;
 
 function BrandSymbol({ kind, alt, className = "h-10" }: { kind: keyof typeof BRAND_SYMBOLS; alt: string; className?: string }) {
@@ -51,16 +53,17 @@ function BrandSymbol({ kind, alt, className = "h-10" }: { kind: keyof typeof BRA
 }
 
 function PaymentLogos({ compact = false }: { compact?: boolean }) {
-  const chip = `inline-flex items-center justify-center rounded-lg bg-white shadow-sm ring-1 ring-black/5 ${compact ? "h-10 px-2.5" : "h-12 px-3"}`;
-  const img = compact ? "h-7 w-auto max-w-[76px] object-contain" : "h-8 w-auto max-w-[92px] object-contain";
+  /* One fixed chip size + optically matched mark heights, so every
+     payment icon sits on the same baseline grid in footer and checkout. */
+  const chip = `pay-chip inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ${compact ? "h-10 w-[4.5rem] px-2" : "h-12 w-20 px-2.5"}`;
   return (
     <>
       <span className={chip}><BrandSymbol kind="bkash" alt="bKash" className={compact ? "h-8" : "h-10"} /></span>
-      <span className={chip}><BrandSymbol kind="nagad" alt="Nagad" className={compact ? "h-7" : "h-8"} /></span>
+      <span className={chip}><BrandSymbol kind="nagad" alt="Nagad" className={compact ? "h-[1.65rem]" : "h-8"} /></span>
       <span className={chip}><BrandSymbol kind="rocket" alt="Rocket" className={compact ? "h-8" : "h-10"} /></span>
-      <span className={chip}><img src={BRAND_LOGOS.banglaQr} alt="Bangla QR" loading="lazy" className={compact ? "h-8 w-auto object-contain" : "h-10 w-auto object-contain"} /></span>
-      <span className={chip}><img src={BRAND_LOGOS.visa} alt="Visa" loading="lazy" className={img} /></span>
-      <span className={chip}><img src={BRAND_LOGOS.mastercard} alt="Mastercard" loading="lazy" className={compact ? "h-7 w-auto object-contain" : "h-8 w-auto object-contain"} /></span>
+      <span className={chip}><img src={BRAND_LOGOS.banglaQr} alt="Bangla QR" loading="lazy" className={`${compact ? "h-8" : "h-10"} w-auto object-contain`} /></span>
+      <span className={chip}><img src={BRAND_LOGOS.visa} alt="Visa" loading="lazy" className={`${compact ? "h-6" : "h-7"} w-auto max-w-full object-contain`} /></span>
+      <span className={chip}><img src={BRAND_LOGOS.mastercard} alt="Mastercard" loading="lazy" className={`${compact ? "h-7" : "h-8"} w-auto max-w-full object-contain`} /></span>
     </>
   );
 }
@@ -685,18 +688,54 @@ export function App() {
               <p className={`mt-3 text-lg font-medium text-[var(--dim)] ${lang === "bn" ? "font-bn-serif" : ""}`}>{t.aboutText}</p>
             </Reveal>
             <Reveal delay={110}>
-              <div className="rounded-[1.6rem] bg-[#201500] p-6 text-[#fff6d9] shadow-[0_18px_36px_rgba(32,21,0,0.22)]">
-                <h3 className="font-display text-xl font-bold text-[#ffc400]">{t.deliveryTitle}</h3>
-                <ul className="mt-4 space-y-3 font-medium">
-                  <li className="flex items-center gap-3"><RealIcon kind="pin" className="size-6" /> {t.deliveryArea}</li>
-                  <li className="flex items-center gap-3"><RealIcon kind="timer" className="size-6" /> {t.deliveryTime}</li>
-                  <li className="flex items-center gap-3"><RealIcon kind="truck" className="size-7" /> {t.deliveryFeeText} · {t.freeOver}</li>
-                  <li className="flex items-center gap-3"><RealIcon kind="clock" className="size-6" /> {t.openDaily}</li>
+              <div className="delivery-card relative overflow-hidden rounded-[1.75rem] p-5 text-[#fff6d9] sm:p-6">
+                <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[#ffc400]/20 blur-3xl" />
+                <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 size-52 rounded-full bg-[#ff6a00]/15 blur-3xl" />
+                <span aria-hidden="true" className="pointer-events-none absolute -right-8 top-16 size-36 rounded-full border border-[#ffc400]/15" />
+                <div className="relative flex items-center gap-3.5">
+                  <span className="delivery-head-icon grid size-12 shrink-0 place-items-center rounded-2xl">
+                    <RealIcon kind="truck" className="size-8" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-xl font-extrabold leading-tight text-[#ffc400] sm:text-2xl">{t.deliveryTitle}</h3>
+                    <p className="mt-0.5 text-sm font-semibold leading-snug text-[#fff6d9]/70">{t.deliveryArea}</p>
+                  </div>
+                </div>
+                <ul className="relative mt-5 grid gap-2.5 min-[480px]:grid-cols-2">
+                  {[
+                    { icon: "timer" as const, text: t.deliveryTime },
+                    { icon: "clock" as const, text: t.openDaily },
+                  ].map((row) => (
+                    <li key={row.icon} className="delivery-tile flex min-w-0 items-center gap-3 rounded-2xl p-3.5">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15">
+                        <RealIcon kind={row.icon} className="size-7" />
+                      </span>
+                      <span className="min-w-0 text-[15px] font-bold leading-snug">{row.text}</span>
+                    </li>
+                  ))}
+                  <li className="delivery-tile delivery-tile-fee flex min-w-0 items-center gap-3 rounded-2xl p-3.5 min-[480px]:col-span-2">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#ffc400]/15 ring-1 ring-[#ffc400]/30">
+                      <RealIcon kind="truck" className="size-8" />
+                    </span>
+                    <span className="min-w-0 leading-snug">
+                      <span className="block text-[15px] font-extrabold">{t.deliveryFeeText}</span>
+                      <span className="mt-0.5 block text-sm font-semibold text-[#ffd94d]">{t.freeOver}</span>
+                    </span>
+                  </li>
                 </ul>
-                <div className="mt-5 flex flex-wrap gap-2 border-t border-dashed border-[#fff6d9]/20 pt-4">
-                  <a href="tel:+8801700000001" className="inline-flex items-center gap-2 rounded-full bg-[#ffc400] px-4 py-2.5 text-sm font-bold text-[#201500]"><RealIcon kind="phone" className="size-5" /> {t.callUs}: +880 1700-000001</a>
-                  <a href="https://wa.me/8801700000001" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-2.5 text-sm font-bold text-white"><img src={BRAND_LOGOS.whatsapp} alt="" aria-hidden="true" className="size-5 object-contain" /> {t.whatsapp}</a>
-                  <a href="mailto:hello@mangojuicebar.com" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-bold text-[#fff6d9] ring-1 ring-[#fff6d9]/30"><RealIcon kind="mail" className="size-5" /> {t.emailLabel}</a>
+                <div className="relative mt-4 grid grid-cols-2 gap-2.5">
+                  <a href="tel:+8801700000001" className="delivery-btn delivery-btn-call col-span-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 py-3 text-center text-sm font-extrabold text-[#201500] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffc400] focus-visible:ring-offset-2 focus-visible:ring-offset-[#201500]">
+                    <RealIcon kind="phone" className="size-6 shrink-0" />
+                    <span className="min-w-0">{t.callUs}: +880 1700-000001</span>
+                  </a>
+                  <a href="https://wa.me/8801700000001" target="_blank" rel="noreferrer" className="delivery-btn delivery-btn-wa inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 py-2.5 text-sm font-extrabold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25d366] focus-visible:ring-offset-2 focus-visible:ring-offset-[#201500]">
+                    <img src={BRAND_LOGOS.whatsapp} alt="" aria-hidden="true" className="size-5 shrink-0 object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]" />
+                    {t.whatsapp}
+                  </a>
+                  <a href="mailto:hello@mangojuicebar.com" className="delivery-btn delivery-btn-mail inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 py-2.5 text-sm font-extrabold text-[#fff6d9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fff6d9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#201500]">
+                    <RealIcon kind="mail" className="size-5 shrink-0" />
+                    {t.emailLabel}
+                  </a>
                 </div>
               </div>
             </Reveal>
@@ -835,7 +874,7 @@ export function App() {
             <p className="mt-1 max-w-xs text-[13px] font-medium leading-snug text-[#fff6d9]/70">{lang === "bn" ? "ঢাকায় প্রতিদিন তাজা আম ব্লেন্ড করা হয়। সকাল ৯:০০টা – রাত ১১:০০টা।" : "Fresh mango, blended daily in Dhaka. Open 9:00 AM – 11:00 PM."}</p>
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5" aria-label={t.payments}>
               <PaymentLogos compact />
-              <span className="inline-flex h-7 items-center rounded-md bg-[#16a34a] px-2 text-[11px] font-extrabold text-white">৳ {t.cash}</span>
+              <span className="pay-chip inline-flex h-10 w-[4.5rem] shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-[#22c55e] to-[#15803d] px-1 text-center text-[10px] font-extrabold leading-tight text-white">৳ {t.cash}</span>
             </div>
           </div>
           <nav aria-label={lang === "bn" ? "নিচের অংশের লিংক" : "Footer links"} className="flex flex-col items-start gap-1 text-[13px] font-bold">
@@ -1267,7 +1306,7 @@ function CheckoutSheet({ t, lang, grandTotal, cart, deliveryFee, discount, onClo
             <div className="grid grid-cols-2 gap-2">
               {payOptions.map((o) => (
                 <button key={o.id} type="button" aria-label={o.label} title={o.label} aria-pressed={payment === o.id} onClick={() => setPayment(o.id)} className={`cart-pay relative flex min-h-[4rem] flex-col items-center justify-center gap-1 rounded-[1.15rem] px-3 py-2.5 font-display text-sm font-extrabold tracking-wide transition-all active:scale-[0.98] ${payment === o.id ? "cart-pay-on" : "opacity-85 hover:opacity-100"}`}>
-                  {o.symbol ? <BrandSymbol kind={o.symbol} alt={o.label} className={o.symbol === "nagad" ? "h-11" : "h-14"} /> : o.logo ? <img src={o.logo} alt={o.label} loading="lazy" className="h-9 w-auto max-w-[110px] object-contain" /> : <span className="rounded-md bg-[#16a34a] px-2 py-0.5 text-white">৳</span>}
+                  {o.symbol ? <BrandSymbol kind={o.symbol} alt={o.label} className={o.symbol === "nagad" ? "h-10" : "h-12"} /> : o.logo ? <img src={o.logo} alt={o.label} loading="lazy" className="h-10 w-auto max-w-[110px] object-contain" /> : <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-b from-[#22c55e] to-[#15803d] text-lg font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_6px_14px_rgba(22,163,74,0.35)]">৳</span>}
                   {!o.iconOnly && <span>{o.label}{o.id === "Card" ? <img src={BRAND_LOGOS.mastercard} alt="Mastercard" loading="lazy" className="ml-1.5 inline h-4 w-auto object-contain align-middle" /> : null}</span>}
                   {payment === o.id && <span className="absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-gradient-to-b from-[#ff9a3d] to-[#ff4d00] text-white shadow-md ring-2 ring-white"><Check className="size-4" /></span>}
                 </button>
